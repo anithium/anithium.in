@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, Braces, ShieldCheck, BrainCircuit, Database, Menu } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Braces, ShieldCheck, BrainCircuit, Database } from "lucide-react";
 import MobileNav from "@/components/layout/mobile-nav";
 import Reveal from "@/components/motion/reveal";
 
