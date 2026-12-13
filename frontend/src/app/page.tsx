@@ -70,7 +70,7 @@ export default function Home() {
               <h2>Build with clarity.<br /><em>Operate with confidence.</em></h2>
             </Reveal>
             <Reveal className="point-copy">
-              <p>ANITHIUM is an independent technology company focused on the craft behind dependable digital products—from the first architectural decision to the systems that keep everything running.</p>
+              <p>ANITHIUM is an independent technology practice focused on the craft behind dependable digital products—from the first architectural decision to the systems that keep everything running.</p>
               <p>We believe good engineering is thoughtful, security is part of the foundation, and technology should make difficult things easier to do.</p>
             </Reveal>
           </div>
