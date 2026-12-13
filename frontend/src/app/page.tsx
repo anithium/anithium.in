@@ -1,25 +1,20 @@
-import { ArrowDownRight, ArrowUpRight, Bot, Braces, CircuitBoard, Database, ShieldCheck, Workflow } from "lucide-react";
+import Image from "next/image";
+import { ArrowDownRight, ArrowUpRight, Braces, ShieldCheck, BrainCircuit, Database } from "lucide-react";
 import MobileNav from "@/components/layout/mobile-nav";
 import Reveal from "@/components/motion/reveal";
 
 const capabilities = [
-  { icon: Braces, code: "01 / PRODUCT ENGINEERING", title: "Web platforms & applications", text: "Customer-facing products, internal platforms and operational dashboards—with clear architecture, deliberate interfaces and maintainable code." },
-  { icon: Bot, code: "02 / APPLIED AI", title: "AI systems that do more than generate text", text: "Retrieval-grounded assistants, tool-using agents and workflow automation designed around context, permissions and measurable task outcomes." },
-  { icon: Workflow, code: "03 / SYSTEMS INTEGRATION", title: "Software that works with your stack", text: "APIs, data flows and integrations that connect existing tools, remove manual hand-offs and make business processes easier to operate." },
-  { icon: Database, code: "04 / ENGINEERING FOUNDATIONS", title: "Backend, data & infrastructure", text: "The application logic, data models, authentication and deployment foundations that keep digital products dependable as they evolve." },
+  { icon: Braces, title: "Software Engineering", text: "We design and build digital products, web platforms and the systems behind them. From the first product decision to the details that make software reliable, the work stays grounded in how people actually use it.", tags: "Product development · Web applications · Systems integration" },
+  { icon: ShieldCheck, title: "Cybersecurity", text: "Security belongs in the architecture, not at the end of a release. We consider application security, APIs, access and data protection throughout the way a product is designed and built.", tags: "Application security · Secure APIs · Data protection" },
+  { icon: BrainCircuit, title: "AI & Intelligent Systems", text: "We build practical AI features and connected workflows that help people do useful work. The focus is on relevant context, controlled actions and results that can be checked.", tags: "AI-enabled products · Agents · Workflow automation" },
+  { icon: Database, title: "Data & Infrastructure", text: "Good products need dependable foundations. We work on backend systems, data architecture and infrastructure that are easier to operate, understand and improve over time.", tags: "Backend systems · Data platforms · Cloud infrastructure" },
 ];
 
-const principles = [
-  { id: "A", title: "Architecture before acceleration", text: "Start with the problem, constraints and system boundaries. Choose the simplest architecture that can support the product's real requirements." },
-  { id: "B", title: "AI with verification built in", text: "Ground outputs in relevant data, define evaluations, constrain tool access and keep human approval where the impact calls for it." },
-  { id: "C", title: "Production is the actual finish line", text: "Consider security, observability, failure paths, operating cost and maintainability before calling a system ready." },
-];
-
-const delivery = [
-  ["01", "Discover", "Understand the users, existing systems, constraints and the outcome that matters."],
-  ["02", "Define", "Agree on scope, architecture, milestones and what success will be measured against."],
-  ["03", "Engineer", "Design, implement and test in reviewable increments. Keep decisions and trade-offs visible."],
-  ["04", "Operate & improve", "Prepare for release, observe real usage and improve the system based on evidence."],
+const approach = [
+  { title: "Understand", text: "We start by listening. What are you trying to solve, who is it for, and what is already in place?" },
+  { title: "Architect", text: "We work through the important decisions early, balancing the product experience with security, reliability and room to grow." },
+  { title: "Build", text: "We turn the plan into working software, sharing progress and making trade-offs clear as the work takes shape." },
+  { title: "Evolve", text: "A launch is a beginning. We learn from real use, address what matters and keep improving the system." },
 ];
 
 export default function Home() {
@@ -29,42 +24,52 @@ export default function Home() {
       <main id="main-content" className="site-shell">
         <header className="site-header">
           <div className="container header-inner">
-            <a href="#" className="brand-lockup" aria-label="ANITHIUM Labs home">
-              <Image src="/images/anithium-symbol-white.svg" alt="" width={32} height={32} priority />
-              <span>ANITHIUM <b>LABS</b></span>
+            <a href="#" className="brand-lockup" aria-label="ANITHIUM home">
+              <Image src="/images/anithium-symbol-white.svg" alt="" width={34} height={34} priority />
+              <span>ANITHIUM</span>
             </a>
             <nav className="desktop-nav" aria-label="Main navigation">
-              <a href="#capabilities">Capabilities</a><a href="#engineering">Engineering</a><a href="#process">Approach</a><a href="#about">About</a>
+              <a href="#capabilities">Capabilities</a>
+              <a href="#approach">Approach</a>
+              <a href="#about">About</a>
             </nav>
-            <a href="#contact" className="header-cta">Discuss a project <ArrowUpRight size={15}/></a>
+            <a href="#contact" className="header-cta">Let's talk <ArrowUpRight size={15} /></a>
             <MobileNav />
           </div>
         </header>
 
         <section className="hero-section">
-          <div className="hero-grid container">
+          <div className="container hero-grid">
             <div className="hero-copy">
-              <Reveal><p className="eyebrow"><span className="status-dot"/> INDEPENDENT SOFTWARE &amp; AI ENGINEERING</p></Reveal>
-              <Reveal delay={.08}><h1>Make the hard<br/>parts <em>work.</em></h1></Reveal>
-              <Reveal delay={.16}><p className="hero-lede">ANITHIUM Labs designs and engineers software systems, digital products and applied AI for teams with real problems to solve.</p></Reveal>
-              <Reveal delay={.22} className="hero-actions">
-                <a className="button-primary" href="#contact">Bring us a problem <ArrowUpRight size={17}/></a>
-                <a className="button-text" href="#capabilities">Explore capabilities <ArrowDownRight size={17}/></a>
+              <Reveal><h1>Technology should <em>move with intent.</em></h1></Reveal>
+              <Reveal delay={0.08}><p className="hero-lede">We build thoughtful digital products, secure software and intelligent systems for people working on meaningful problems.</p></Reveal>
+              <Reveal delay={0.15} className="hero-actions">
+                <a className="button-primary" href="#capabilities">What we do <ArrowDownRight size={17} /></a>
+                <a className="button-text" href="#about">Get to know us <ArrowUpRight size={16} /></a>
               </Reveal>
-              <div className="hero-audience"><span>PRODUCT TEAMS</span><span>FOUNDERS</span><span>OPERATIONS</span><span>BUSINESSES</span></div>
             </div>
-            <Reveal className="system-visual" delay={.12}>
-                            <div className="system-map" aria-label="Illustrative software system architecture">
-                <div className="system-node node-input"><span>01</span><strong>Problem</strong><small>Context · Constraints</small></div>
-                <div className="system-connector connector-one"><i/></div>
-                <div className="system-node node-core"><span>02 / ENGINEERING</span><strong>ANITHIUM</strong><small>Design · Logic · Systems</small></div>
-                <div className="system-connector connector-two"><i/></div>
-                <div className="system-output">
-                  <div><span>03A</span><strong>Software</strong></div>
-                  <div><span>03B</span><strong>Applied AI</strong></div>
-                  <div><span>03C</span><strong>Integration</strong></div>
-                </div>
+            <Reveal className="hero-art" delay={0.12}>
+              <div className="orbit-art" role="img" aria-label="Abstract orbital illustration representing connected technology systems">
+                <div className="orbit orbit-one" />
+                <div className="orbit orbit-two" />
+                <div className="orbit orbit-three" />
+                <div className="orbit-core"><span /></div>
+                <i className="orbit-point point-one" />
+                <i className="orbit-point point-two" />
+                <i className="orbit-point point-three" />
               </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="point-section">
+          <div className="container point-layout">
+            <Reveal className="point-heading">
+              <h2>Build with clarity.<br /><em>Operate with confidence.</em></h2>
+            </Reveal>
+            <Reveal className="point-copy">
+              <p>ANITHIUM is an independent technology practice focused on the craft behind dependable digital products—from the first architectural decision to the systems that keep everything running.</p>
+              <p>We believe good engineering is thoughtful, security is part of the foundation, and technology should make difficult things easier to do.</p>
             </Reveal>
           </div>
         </section>
@@ -72,77 +77,55 @@ export default function Home() {
         <section id="capabilities" className="capabilities-section">
           <div className="container">
             <Reveal className="section-intro">
-              <div><h2>From the interface<br/>to the <em>underlying system.</em></h2></div>
-              <p>We work across the layers that make a digital product useful: the experience people touch, the logic behind it, the data it depends on and the automation that connects it all.</p>
+              <h2>What we <em>work on.</em></h2>
+              <p>We bring product thinking and engineering together across the parts of technology that matter to your business.</p>
             </Reveal>
             <div className="capability-list">
               {capabilities.map((item) => {
                 const Icon = item.icon;
-                return <Reveal key={item.code} className="capability-row">
-                  <span className="capability-code">{item.code}</span>
-                  <div className="capability-title"><Icon size={22} strokeWidth={1.5}/><h3>{item.title}</h3></div>
-                  <p>{item.text}</p>
-                  <a href="#contact" aria-label={`Discuss ${item.title}`}><ArrowUpRight size={19}/></a>
-                </Reveal>;
+                return (
+                  <Reveal key={item.title} className="capability-row">
+                    <div className="capability-title"><Icon size={23} strokeWidth={1.45} /><h3>{item.title}</h3></div>
+                    <div className="capability-detail"><p>{item.text}</p><span>{item.tags}</span></div>
+                    <a href="#contact" aria-label={`Discuss ${item.title}`}><ArrowUpRight size={19} /></a>
+                  </Reveal>
+                );
               })}
             </div>
           </div>
         </section>
 
-        <section className="market-section">
-          <div className="container market-layout">
-            <Reveal className="market-heading">
-                            <h2>AI made the first draft cheaper.<br/><em>It did not make correctness optional.</em></h2>
-              <p>We think the next advantage comes from engineering discipline: systems that can be evaluated, constrained, observed and improved—not simply generated.</p>
+        <section id="approach" className="approach-section">
+          <div className="container approach-layout">
+            <Reveal className="approach-heading">
+              <h2>Good technology is <em>intentional.</em></h2>
+              <p>We take the time to understand the problem before deciding what to build. The process stays open, practical and collaborative.</p>
             </Reveal>
-            <Reveal className="market-evidence">
-              <div className="evidence-source">STACK OVERFLOW · 2025 DEVELOPER SURVEY</div>
-              <div className="evidence-stats">
-                <div><strong>84%</strong><span>use or plan to use AI tools in development</span></div>
-                <div><strong>46%</strong><span>actively distrust the accuracy of AI output</span></div>
-              </div>
-              <p className="evidence-note">Adoption is rising. Trust still has to be earned. That gap is where thoughtful engineering matters.</p>
-              <a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noreferrer">Read the developer survey <ArrowUpRight size={14}/></a>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="engineering" className="engineering-section">
-          <div className="container">
-            <Reveal className="section-intro engineering-intro">
-              <div><h2>Useful software is<br/><em>earned, not generated.</em></h2></div>
-              <p>Modern tools can accelerate implementation. They cannot replace product judgment, system design or responsibility for what ships.</p>
-            </Reveal>
-            <div className="engineering-principles">
-              {principles.map((item) => <Reveal className="engineering-principle" key={item.id}>
-                <span>{item.id}</span><div><h3>{item.title}</h3><p>{item.text}</p></div>
-              </Reveal>)}
-            </div>
-            <div className="engineering-footnote"><ShieldCheck size={17}/><p>For AI-enabled systems, that means thinking about evaluation, data boundaries, access control, human review and operating cost from the start—not adding them after a demo works.</p></div>
-          </div>
-        </section>
-
-        <section id="process" className="process-section">
-          <div className="container process-layout">
-            <Reveal className="process-heading">
-              <h2>A clear path<br/>from <em>problem to production.</em></h2>
-              <p>Every engagement starts with a conversation about what needs to change. We define the work together before committing to a build.</p>
-              <a href="#contact" className="button-dark">Start a conversation <ArrowUpRight size={16}/></a>
-            </Reveal>
-            <div className="process-steps">
-              {delivery.map(([number,title,description]) => <Reveal key={number} className="process-step">
-                <span>{number}</span><div><h3>{title}</h3><p>{description}</p></div>
-              </Reveal>)}
+            <div className="approach-list">
+              {approach.map((item) => (
+                <Reveal key={item.title} className="approach-item">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
         <section id="about" className="about-section">
           <div className="container about-layout">
+            <Reveal className="about-heading">
+              <h2>A small, focused technology company.</h2>
+            </Reveal>
             <Reveal className="about-copy">
-              <h2>ANITHIUM Labs is an independent technology practice built around <em>curiosity and engineering.</em></h2>
-              <p>We work with founders, individuals and businesses to turn requirements into considered digital systems. Our work spans product engineering, custom software, integrations and applied AI.</p>
-              <p>Alongside client work, the lab is a space to explore ideas and develop independent products. We prefer clear problem statements, honest technical trade-offs and software that remains understandable after launch.</p>
+              <p>ANITHIUM brings engineering discipline and a security-first mindset to digital work. We value clear thinking, careful execution and systems that earn trust over time.</p>
+              <p>We work across software, security, AI and infrastructure—bringing the right pieces together instead of reaching for complexity for its own sake.</p>
+              <div className="principles">
+                <span>Clarity over noise</span>
+                <span>Security by design</span>
+                <span>Craft over shortcuts</span>
+                <span>Progress with purpose</span>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -150,24 +133,26 @@ export default function Home() {
         <section id="contact" className="contact-section">
           <div className="container contact-layout">
             <Reveal className="contact-copy">
-              <h2>What are you<br/>trying to <em>make work?</em></h2>
-              <p>Tell us what you are building, what is getting in the way, or which process needs to work better. A concise brief is enough to start.</p>
-              <a className="contact-email" href="mailto:anithium.in@gmail.com?subject=Project%20discussion%20-%20ANITHIUM%20Labs">anithium.in@gmail.com <ArrowUpRight size={18}/></a>
+              <h2>Have a problem<br />worth <em>solving?</em></h2>
+              <p>Tell us what you're building, what needs to work better, or where things are getting complicated. We'd be glad to hear about it.</p>
+              <a className="contact-link" href="mailto:anithium.in@gmail.com">anithium.in@gmail.com <ArrowUpRight size={18} /></a>
             </Reveal>
-            <Reveal className="contact-brief">
-              <div className="brief-title"><span>PROJECT NOTE / 001</span><span>OPTIONAL STARTING POINT</span></div>
-              <a href="mailto:anithium.in@gmail.com?subject=Project%20discussion%20-%20ANITHIUM%20Labs&body=The%20problem%20I%20am%20trying%20to%20solve%3A%0A%0AWho%20will%20use%20it%3A%0A%0AWhat%20exists%20today%3A%0A%0AConstraints%20(timeline%2C%20budget%2C%20systems)%3A%0A">Open project brief <ArrowUpRight size={17}/></a>
-              <p>You do not need a finished specification. We can work through the unknowns together.</p>
+            <Reveal className="contact-note">
+              <p>Whether you have a clear brief or just an early idea, the conversation can start there.</p>
+              <a href="mailto:anithium.in@gmail.com?subject=Let's%20talk%20-%20ANITHIUM">Start a conversation <ArrowUpRight size={17} /></a>
             </Reveal>
           </div>
         </section>
 
         <footer className="site-footer">
           <div className="container footer-inner">
-            <a href="#" className="brand-lockup footer-brand"><Image src="/images/anithium-symbol-white.svg" alt="" width={24} height={24}/><span>ANITHIUM <b>LABS</b></span></a>
-            <span>Independent technology practice</span>
-            <span>© {new Date().getFullYear()} ANITHIUM Labs</span>
-            <a href="#" className="back-top">Back to top ↑</a>
+            <a href="#" className="brand-lockup footer-brand">
+              <Image src="/images/anithium-symbol-white.svg" alt="" width={26} height={26} />
+              <span>ANITHIUM</span>
+            </a>
+            <p>Independent technology. Built with care.</p>
+            <a href="https://www.linkedin.com/company/anithium/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
+            <span>© {new Date().getFullYear()} ANITHIUM</span>
           </div>
         </footer>
       </main>

@@ -5,8 +5,7 @@ import { Menu, X } from "lucide-react";
 
 const links = [
   { label: "Capabilities", href: "#capabilities" },
-  { label: "Engineering", href: "#engineering" },
-  { label: "Approach", href: "#process" },
+  { label: "Approach", href: "#approach" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -15,7 +14,7 @@ export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="mobile-menu relative block min-[681px]:hidden" onKeyDown={(event) => {
+    <div className="mobile-menu relative block" onKeyDown={(event) => {
       if (event.key === "Escape") setIsOpen(false);
     }}>
       <button
