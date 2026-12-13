@@ -7,24 +7,24 @@ const ibmPlexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anithium.in"),
-  title: { default: "ANITHIUM Labs — Software & AI Engineering", template: "%s | ANITHIUM Labs" },
-  description: "ANITHIUM Labs works with founders, teams and businesses on product engineering, custom software, applied AI systems and integrations.",
-  applicationName: "ANITHIUM Labs",
+  title: { default: "ANITHIUM — Independent Technology Practice", template: "%s | ANITHIUM" },
+  description: "ANITHIUM works across software engineering, cybersecurity, applied AI and dependable digital systems.",
+  applicationName: "ANITHIUM",
   openGraph: {
-    title: "ANITHIUM Labs — Software & AI Engineering",
-    description: "Product engineering, applied AI and software systems built around real operational problems.",
+    title: "ANITHIUM — Independent Technology Practice",
+    description: "Thoughtful software, secure systems and applied AI built around real problems.",
     url: "https://anithium.in",
-    siteName: "ANITHIUM Labs",
+    siteName: "ANITHIUM",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "ANITHIUM Labs — Software & AI Engineering",
+    title: "ANITHIUM — Independent Technology Practice",
     description: "Product engineering, applied AI and software systems built around real operational problems.",
   },
 };
 
-export const viewport: Viewport = { themeColor: "#151817", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#090B0E", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>{children}</body></html>;
