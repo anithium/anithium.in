@@ -57,6 +57,8 @@ export default function Home() {
                 <i className="orbit-point point-one" />
                 <i className="orbit-point point-two" />
                 <i className="orbit-point point-three" />
+                <i className="orbit-point point-four" />
+                <i className="orbit-point point-five" />
               </div>
             </Reveal>
           </div>
