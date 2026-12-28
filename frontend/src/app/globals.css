@@ -388,7 +388,6 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .title-particle-field { animation: none; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
