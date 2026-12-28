@@ -134,19 +134,15 @@ export default function ParticleText() {
       frame = requestAnimationFrame(draw);
     };
 
-    const resizeObserver = new ResizeObserver(() => {
-      if (!hasAssembled && startedAt) return;
-      cancelAnimationFrame(frame);
-      buildParticles(false);
-      frame = requestAnimationFrame(draw);
-    });
-    resizeObserver.observe(stage);
-    window.addEventListener("resize", () => {
+    const handleResize = () => {
       if (!hasAssembled) return;
       cancelAnimationFrame(frame);
       buildParticles(false);
       frame = requestAnimationFrame(draw);
-    });
+    };
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(stage);
+    window.addEventListener("resize", handleResize);
 
     void initialize();
 
@@ -154,7 +150,7 @@ export default function ParticleText() {
       disposed = true;
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
-      window.removeEventListener("resize", () => undefined);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
