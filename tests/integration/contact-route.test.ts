@@ -1,0 +1,153 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { POST } from "../../src/app/api/contact/route";
+
+const validContact = {
+  name: "Aarav Sharma",
+  email: "aarav@example.com",
+  company: "Example Labs",
+  topic: "software",
+  message: "We would like to discuss a new web application."
+};
+
+function makeRequest(
+  body: string,
+  headers: Record<string, string> = { "content-type": "application/json" }
+) {
+  return new Request("http://localhost:3000/api/contact", {
+    method: "POST",
+    headers,
+    body
+  });
+}
+
+async function readResponse(response: Response) {
+  return {
+    status: response.status,
+    body: (await response.json()) as { message: string; errors?: Record<string, string[]> }
+  };
+}
+
+describe("POST /api/contact", () => {
+  beforeEach(() => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("CONTACT_TO_EMAIL", "");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("rejects a request from a different origin", async () => {
+    const response = await POST(
+      makeRequest(JSON.stringify(validContact), { origin: "https://attacker.example" })
+    );
+
+    expect(response.status).toBe(403);
+    expect((await response.json()).message).toContain("could not be verified");
+  });
+
+  it("rejects malformed JSON", async () => {
+    const response = await POST(makeRequest("{invalid"));
+
+    expect(response.status).toBe(400);
+    expect((await response.json()).message).toContain("valid message");
+  });
+
+  it("rejects payloads larger than the request limit", async () => {
+    const response = await POST(makeRequest(" ".repeat(12_001)));
+
+    expect(response.status).toBe(413);
+    expect((await response.json()).message).toContain("too large");
+  });
+
+  it("returns field errors for invalid contact data", async () => {
+    const response = await POST(
+      makeRequest(JSON.stringify({ ...validContact, email: "not-an-email" }))
+    );
+    const result = await readResponse(response);
+
+    expect(result.status).toBe(400);
+    expect(result.body.errors?.email).toBeDefined();
+  });
+
+  it("silently accepts honeypot submissions without sending email", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(
+      makeRequest(JSON.stringify({ ...validContact, website: "https://spam.example" }))
+    );
+
+    expect(response.status).toBe(200);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("reports missing email configuration without calling the provider", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+
+    expect(response.status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("sends a validated enquiry through Resend", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test_api_key");
+    vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+
+    expect(response.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://api.resend.com/emails",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.objectContaining({
+          Authorization: "Bearer test_api_key"
+        })
+      })
+    );
+
+    const requestOptions = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    const email = JSON.parse(String(requestOptions.body)) as {
+      to: string[];
+      reply_to: string;
+      text: string;
+    };
+    expect(email.to).toEqual(["hello@anithium.com"]);
+    expect(email.reply_to).toBe(validContact.email);
+    expect(email.text).toContain(validContact.message);
+  });
+
+  it("returns a gateway error when the email provider rejects the request", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test_api_key");
+    vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 429 })));
+
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+
+    expect(response.status).toBe(502);
+  });
+
+  it("returns a gateway error when the email provider request fails", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test_api_key");
+    vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network unavailable")));
+
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+
+    expect(response.status).toBe(502);
+  });
+});
