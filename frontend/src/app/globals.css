@@ -443,15 +443,21 @@ h1,h2,h3,h4,.brand-lockup span { font-family: var(--font-display); font-optical-
 }
 
 
-/* Particle-built hero headline */
+/* Full-viewport particle entrance that resolves into the hero headline */
 .particle-text-stage {
   width: min(900px,78%);
   height: clamp(190px,19vw,258px);
   position: relative;
-  overflow: visible;
-  isolation: isolate;
+  font-family: var(--font-display);
 }
-.particle-text-stage canvas {
+.particle-text-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle-text-overlay canvas {
   display: block;
   width: 100%;
   height: 100%;
