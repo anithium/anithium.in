@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    name: Lint, typecheck and build
+    name: Lint, test, typecheck and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +32,9 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
 
       - name: Type check
         run: pnpm typecheck
