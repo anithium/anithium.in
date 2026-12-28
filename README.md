@@ -65,6 +65,16 @@ frontend/
         contact-section.tsx
     data/
       site-content.ts       # Editable capabilities and approach content
+    styles/
+      base.css              # Tokens, reset and shared primitives
+      navigation.css        # Header and mobile navigation
+      hero.css              # Hero section layout
+      orbital-system.css    # Solar-system / orbital illustration
+      sections.css          # Main content sections
+      footer.css            # Footer styles
+      responsive.css        # Tablet and mobile breakpoints
+      typography.css        # Font scale and text hierarchy
+      particle-text.css     # Particle headline canvas stage
   package.json
   next.config.ts
   tsconfig.json
@@ -78,7 +88,12 @@ frontend/
 - **Capabilities and approach text:** `frontend/src/data/site-content.ts`
 - **Individual section copy/layout:** matching file under `frontend/src/components/sections/`
 - **Header and mobile navigation:** `frontend/src/components/layout/`
-- **Fonts, colours, spacing and responsive styling:** `frontend/src/app/globals.css`
+- **Fonts and type scale:** `frontend/src/styles/typography.css`
+- **Colours and shared design tokens:** `frontend/src/styles/base.css`
+- **Responsive breakpoints:** `frontend/src/styles/responsive.css`
+- **Solar-system illustration:** `frontend/src/styles/orbital-system.css`
+- **Particle headline stage:** `frontend/src/styles/particle-text.css`
+- **Global stylesheet entry point:** `frontend/src/app/globals.css`
 - **SEO metadata and global font loading:** `frontend/src/app/layout.tsx`
 
 Keep each page section self-contained. Add new homepage sections under `components/sections/`, then import and arrange them in `app/page.tsx`.
