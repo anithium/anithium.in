@@ -42,7 +42,7 @@ export default function Home() {
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <Reveal><ParticleText /></Reveal>
+              <ParticleText />
               <Reveal delay={0.08}><p className="hero-lede">ANITHIUM engineers secure, intelligent and reliable software systems—from custom web applications and secure APIs to applied AI and connected workflows.</p></Reveal>
               <Reveal delay={0.15} className="hero-actions">
                 <a className="button-primary" href="#capabilities">What we do <ArrowDownRight size={17} /></a>
