@@ -70,7 +70,16 @@ The contact form sends messages through the Resend email API. Configure these se
 
 Copy `.env.example` to `.env.local` for local development. Until all three values are configured, the endpoint returns a clear configuration error and the contact page keeps the official LinkedIn fallback. Do not expose these values with a `NEXT_PUBLIC_` prefix or commit real credentials.
 
-The endpoint validates input on the server, rejects cross-origin browser submissions, limits request size, and includes a honeypot field. For production, configure rate limiting at the hosting edge or through a shared rate-limit service; process-local limits are intentionally not presented as reliable across serverless instances.
+The endpoint validates input on the server, checks browser request origins, limits request-body size, times out the email provider request and includes a honeypot field. Configure rate limiting at the hosting edge or through a shared rate-limit service before a public launch; this application does not claim to provide distributed rate limiting.
+
+## Security and SEO
+- Security headers are configured centrally in `next.config.ts`.
+- `/api/` is excluded from crawler access in `robots.txt`.
+- Sitemap URLs are normalized to avoid duplicate trailing-slash variants.
+- Organization structured data is emitted from the root layout.
+- Canonical URLs and social metadata use the configured public site URL.
+
+Before launch, verify the live domain, deploy HTTPS, confirm the HSTS policy matches the final subdomain setup, test all routes and forms, and configure edge rate limiting and monitoring.
 
 ## Content and trust
 The work page distinguishes in-house explorations from public client case studies. No client names, testimonials, certifications or performance claims are invented. The ANITHIUM symbol in the repository is a provisional placeholder pending replacement with the supplied original brand asset.

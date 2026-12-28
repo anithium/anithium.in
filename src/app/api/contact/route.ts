@@ -6,20 +6,36 @@ export const runtime = "nodejs";
 const json = (message: string, status: number) =>
   NextResponse.json({ message }, { status });
 
+const MAX_BODY_BYTES = 12_000;
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const requestUrl = new URL(request.url);
 
-  if (origin && new URL(origin).origin !== requestUrl.origin) {
-    return json("This request could not be verified.", 403);
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== requestUrl.origin) {
+        return json("This request could not be verified.", 403);
+      }
+    } catch {
+      return json("This request could not be verified.", 403);
+    }
   }
 
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 12_000) return json("Your message is too large.", 413);
+  let rawBody: string;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json("Please submit a valid message.", 400);
+  }
+
+  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+    return json("Your message is too large.", 413);
+  }
 
   let payload: unknown;
   try {
-    payload = await request.json();
+    payload = JSON.parse(rawBody);
   } catch {
     return json("Please submit a valid message.", 400);
   }
@@ -32,7 +48,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // Honeypot: respond successfully to bots without sending an email.
+  // Silently accept bot submissions without sending email.
   if (parsed.data.website) return json("Thanks — your message has been received.", 200);
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -55,14 +71,15 @@ export async function POST(request: Request) {
     "",
     "Message:",
     message
-  ].join("\n");
+  ].join("\\n");
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to: [to], reply_to: email, subject, text }),
-      cache: "no-store"
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000)
     });
 
     if (!response.ok) {
