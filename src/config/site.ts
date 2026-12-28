@@ -2,7 +2,11 @@ export const siteConfig = {
   name: "ANITHIUM",
   legalName: "ANITHIUM",
   url: "https://anithium.com",
-  description: "An independent technology practice building thoughtful software, applied AI systems and digital products.",
+  description: "ANITHIUM is an independent technology practice building thoughtful software, applied AI systems and digital products.",
   tagline: "Engineering What Comes Next.",
-  social: { linkedin: "https://www.linkedin.com/company/anithium/" }
+  social: { linkedin: "https://www.linkedin.com/company/anithium/" },
+  assets: {
+    symbol: "/brand/anithium-symbol.svg",
+    socialPreview: "/og-image.svg"
+  }
 } as const;
