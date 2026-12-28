@@ -53,7 +53,6 @@ frontend/
         site-footer.tsx     # Global footer
       motion/
         ambient-world.tsx   # Optional ambient particle background
-        particle-text.tsx   # Homepage hero particle-forming headline
         reveal.tsx          # Reusable in-view reveal animation
         scroll-effects.tsx  # Scroll-triggered effects
       sections/
@@ -74,7 +73,6 @@ frontend/
       footer.css            # Footer styles
       responsive.css        # Tablet and mobile breakpoints
       typography.css        # Font scale and text hierarchy
-      particle-text.css     # Particle headline canvas stage
   package.json
   next.config.ts
   tsconfig.json
@@ -83,7 +81,7 @@ frontend/
 ## Where to make changes
 
 - **Homepage content and section order:** `frontend/src/app/page.tsx`
-- **Hero headline particle animation:** `frontend/src/components/motion/particle-text.tsx`
+- **Hero headline text:** `frontend/src/components/sections/hero-section.tsx`
 - **Hero and orbital illustration:** `frontend/src/components/sections/hero-section.tsx`
 - **Capabilities and approach text:** `frontend/src/data/site-content.ts`
 - **Individual section copy/layout:** matching file under `frontend/src/components/sections/`
@@ -92,7 +90,6 @@ frontend/
 - **Colours and shared design tokens:** `frontend/src/styles/base.css`
 - **Responsive breakpoints:** `frontend/src/styles/responsive.css`
 - **Solar-system illustration:** `frontend/src/styles/orbital-system.css`
-- **Particle headline stage:** `frontend/src/styles/particle-text.css`
 - **Global stylesheet entry point:** `frontend/src/app/globals.css`
 - **SEO metadata and global font loading:** `frontend/src/app/layout.tsx`
 
