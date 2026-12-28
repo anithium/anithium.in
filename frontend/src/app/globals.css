@@ -77,27 +77,34 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
 .hero-art {
   position: absolute;
   z-index: 0;
-  inset: 0;
+  inset: 0 0 0 47%;
   display: grid;
-  width: 100%;
+  width: 53%;
   height: 100%;
   min-width: 0;
   place-items: center;
   perspective: 1100px;
-  opacity: .36;
+  opacity: .48;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 36%, rgba(0,0,0,.72) 63%, transparent 88%);
-  mask-image: radial-gradient(ellipse at center, #000 36%, rgba(0,0,0,.72) 63%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, rgba(0,0,0,.76) 62%, transparent 88%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, rgba(0,0,0,.76) 62%, transparent 88%);
 }
 .orbit-art {
   position: relative;
-  width: min(76vw,650px);
+  width: min(48vw,650px);
   aspect-ratio: 1;
   overflow: visible;
   transform-style: preserve-3d;
   isolation: isolate;
   filter: drop-shadow(0 0 34px rgba(200,206,212,.08));
+  background:
+    radial-gradient(circle at 50% 50%, rgba(210,218,228,.055), transparent 24%),
+    radial-gradient(circle at 18% 24%, rgba(220,228,238,.22) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 76% 18%, rgba(220,228,238,.18) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 84% 72%, rgba(220,228,238,.2) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 22% 78%, rgba(220,228,238,.16) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 62% 88%, rgba(220,228,238,.2) 0 1px, transparent 1.8px);
 }
 .orbit-art::before,.orbit-art::after {
   position: absolute; content: ""; inset: 8%;
@@ -279,11 +286,29 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
   .hero-lede { max-width: 500px; margin-top: 22px; font-size: 14px; }
   .hero-actions { gap: 20px; margin-top: 26px; }
   .hero-art {
-    inset: 0; opacity: .2;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 28%, rgba(0,0,0,.7) 58%, transparent 84%);
-    mask-image: radial-gradient(ellipse at center, #000 28%, rgba(0,0,0,.7) 58%, transparent 84%);
+    inset: 0; width: 100%; height: 100%;
+    place-items: center; opacity: .17;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 18%, rgba(0,0,0,.58) 48%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, #000 18%, rgba(0,0,0,.58) 48%, transparent 78%);
   }
-  .orbit-art { width: min(112vw,500px); }
+  .orbit-art {
+    width: min(100vw,430px);
+    transform: translateY(-2%);
+    filter: drop-shadow(0 0 22px rgba(200,206,212,.045));
+  }
+  .orbit-core {
+    border-color: rgba(220,226,232,.32);
+    background: radial-gradient(circle,rgba(220,226,232,.09),rgba(16,20,25,.08) 68%);
+    box-shadow: 0 0 38px rgba(220,226,232,.055), inset 0 0 18px rgba(220,226,232,.035);
+  }
+  .orbit-core span {
+    background: #C8CED4;
+    box-shadow: 0 0 12px rgba(220,226,232,.3), 0 0 28px rgba(220,226,232,.12);
+  }
+  .orbit-point {
+    background: #D6DCE2;
+    box-shadow: 0 0 0 3px rgba(200,206,212,.065), 0 0 10px rgba(230,233,237,.3);
+  }
   .orbit-point { box-shadow: 0 0 0 4px rgba(200,206,212,.1), 0 0 14px rgba(230,233,237,.55); }
   .point-section { position: relative; z-index: 2; }
   .point-layout { position: relative; z-index: 1; }
@@ -312,8 +337,9 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
   .container { width: calc(100% - 34px); }
   .hero-grid { padding-top: 56px; }
   .hero-copy h1 { font-size: clamp(3.25rem,12vw,3.7rem); }
-  .orbit-art { width: 125vw; }
-  .hero-art { opacity: .17; }
+  .orbit-art { width: min(108vw,390px); }
+  .hero-art { opacity: .14; }
+  .orbit-core span { box-shadow: 0 0 9px rgba(220,226,232,.24), 0 0 20px rgba(220,226,232,.09); }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
   .approach-item { grid-template-columns: 1fr; gap: 7px; }
   .footer-inner { grid-template-columns: 1fr; }
