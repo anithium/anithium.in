@@ -50,6 +50,7 @@ export default function Home() {
             </div>
             <Reveal className="hero-art" delay={0.12}>
               <div className="orbit-art" role="img" aria-label="Animated three-dimensional orbital illustration representing connected technology systems">
+                <div className="orbit-logo-shadow" aria-hidden="true" />
                 <div className="orbit orbit-one" />
                 <div className="orbit orbit-two" />
                 <div className="orbit orbit-three" />
