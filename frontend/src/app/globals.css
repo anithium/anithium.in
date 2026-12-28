@@ -177,24 +177,24 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
   50% { transform: translate(-50%,-50%) translateZ(42px) scale(1.045); }
 }
 @keyframes satellite-one {
-  from { transform: translate(-50%,-50%) rotate(0deg) translateX(43vw) scaleY(.72); }
-  to { transform: translate(-50%,-50%) rotate(360deg) translateX(43vw) scaleY(.72); }
+  from { transform: translate(-50%,-50%) rotate(0deg) translateX(clamp(150px, 36vw, 285px)) scaleY(.72); }
+  to { transform: translate(-50%,-50%) rotate(360deg) translateX(clamp(150px, 36vw, 285px)) scaleY(.72); }
 }
 @keyframes satellite-two {
-  from { transform: translate(-50%,-50%) rotate(0deg) translateX(31vw) scaleY(.62); }
-  to { transform: translate(-50%,-50%) rotate(360deg) translateX(31vw) scaleY(.62); }
+  from { transform: translate(-50%,-50%) rotate(0deg) translateX(clamp(125px, 29vw, 230px)) scaleY(.62); }
+  to { transform: translate(-50%,-50%) rotate(360deg) translateX(clamp(125px, 29vw, 230px)) scaleY(.62); }
 }
 @keyframes satellite-three {
-  from { transform: translate(-50%,-50%) rotate(0deg) translateX(24vw) scaleY(.82); }
-  to { transform: translate(-50%,-50%) rotate(360deg) translateX(24vw) scaleY(.82); }
+  from { transform: translate(-50%,-50%) rotate(0deg) translateX(clamp(105px, 23vw, 185px)) scaleY(.82); }
+  to { transform: translate(-50%,-50%) rotate(360deg) translateX(clamp(105px, 23vw, 185px)) scaleY(.82); }
 }
 @keyframes satellite-four {
-  from { transform: translate(-50%,-50%) rotate(0deg) translateX(36vw) scaleY(.45); }
-  to { transform: translate(-50%,-50%) rotate(360deg) translateX(36vw) scaleY(.45); }
+  from { transform: translate(-50%,-50%) rotate(0deg) translateX(clamp(135px, 33vw, 260px)) scaleY(.45); }
+  to { transform: translate(-50%,-50%) rotate(360deg) translateX(clamp(135px, 33vw, 260px)) scaleY(.45); }
 }
 @keyframes satellite-five {
-  from { transform: translate(-50%,-50%) rotate(0deg) translateX(17vw) scaleY(.7); }
-  to { transform: translate(-50%,-50%) rotate(360deg) translateX(17vw) scaleY(.7); }
+  from { transform: translate(-50%,-50%) rotate(0deg) translateX(clamp(80px, 16vw, 130px)) scaleY(.7); }
+  to { transform: translate(-50%,-50%) rotate(360deg) translateX(clamp(80px, 16vw, 130px)) scaleY(.7); }
 }
 
 /* Point of view */
