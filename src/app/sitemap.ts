@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { articles } from "@/content/insights/articles";
 import { services } from "@/content/services/services";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://anithium.com").replace(/\\/$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://anithium.com").replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
