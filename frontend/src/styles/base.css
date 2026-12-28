@@ -4,18 +4,18 @@
   --surface: #0E1013;
   --surface-raised: #15181D;
   --text: #F3F5F7;
-  --muted: #A6ADB5;
-  --soft: #747D87;
+  --muted: #B7BEC6;
+  --soft: #929BA5;
   --silver: #C8CED4;
   --accent: #E6E9ED;
-  --line: rgba(191,198,201,.16);
-  --line-strong: rgba(191,198,201,.28);
+  --line: rgba(191,198,201,.18);
+  --line-strong: rgba(191,198,201,.32);
   --font-body: var(--font-inter), Arial, sans-serif;
-  --font-display: var(--font-space-grotesk), Arial, sans-serif;
+  --font-display: var(--font-manrope), Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 button,a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
