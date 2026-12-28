@@ -52,9 +52,7 @@ frontend/
         mobile-nav.tsx      # Mobile menu interaction
         site-footer.tsx     # Global footer
       motion/
-        ambient-world.tsx   # Optional ambient particle background
         reveal.tsx          # Reusable in-view reveal animation
-        scroll-effects.tsx  # Scroll-triggered effects
       sections/
         hero-section.tsx
         point-of-view-section.tsx

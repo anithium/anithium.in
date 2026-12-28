@@ -38,8 +38,6 @@ h1,h2,h3,h4,.brand-lockup span { font-family: var(--font-display); font-optical-
 }
 @media (max-width: 480px) {
   .hero-copy h1 { font-size: clamp(3.05rem,11.4vw,3.8rem); font-weight: 800; letter-spacing: -.05em; }
-  .title-particle-field { opacity: .38; }
-  .particle-title::before,.particle-title::after { opacity: .28; }
   .hero-lede { font-size: 15px; }
   .point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 15px; }
   .section-intro h2,.approach-heading h2 { font-size: clamp(2.65rem,10vw,3.55rem); }
