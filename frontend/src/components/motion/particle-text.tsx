@@ -12,7 +12,7 @@ type Particle = {
 };
 
 const headline = "Engineering what comes next.";
-const DURATION = 2800;
+const DURATION = 4200;
 
 export default function ParticleText() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,11 +36,9 @@ export default function ParticleText() {
 
     const buildParticles = (initial: boolean) => {
       const stageRect = stage.getBoundingClientRect();
-      const hero = stage.closest<HTMLElement>(".hero-section");
-      const heroRect = hero?.getBoundingClientRect();
-      if (!heroRect) return;
-      width = heroRect.width;
-      height = heroRect.height;
+      // The canvas spans the entire viewport so particles gather from every edge.
+      width = window.innerWidth;
+      height = window.innerHeight;
       pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
@@ -48,9 +46,9 @@ export default function ParticleText() {
       context.clearRect(0, 0, width, height);
 
       const mobile = width < 600;
-      const fontSize = Math.min(mobile ? 64 : 116, stageRect.width * (mobile ? 0.125 : 0.12));
+      const fontSize = Math.min(mobile ? 82 : 148, stageRect.width * (mobile ? 0.22 : 0.18));
       const lineHeight = fontSize * 1.02;
-      context.font = `800 ${fontSize}px ${getComputedStyle(stage).fontFamily}`;
+      context.font = `850 ${fontSize}px ${getComputedStyle(stage).fontFamily}`;
       context.textBaseline = "alphabetic";
 
       const words = headline.split(" ");
@@ -68,8 +66,8 @@ export default function ParticleText() {
       if (line) lines.push(line);
 
       const totalHeight = lines.length * lineHeight;
-      const stageLeft = stageRect.left - heroRect.left;
-      const stageTop = stageRect.top - heroRect.top;
+      const stageLeft = stageRect.left;
+      const stageTop = stageRect.top;
       const firstBaseline = stageTop + (stageRect.height - totalHeight) / 2 + fontSize * 0.84;
       lines.forEach((text, index) => {
         context.fillText(text, stageLeft, firstBaseline + index * lineHeight);
