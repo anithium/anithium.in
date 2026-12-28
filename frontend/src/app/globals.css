@@ -65,30 +65,49 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
 }
 .hero-copy { position: relative; z-index: 2; }
 .hero-copy h1 {
-  max-width: min(900px,78%); margin: 0;
+  position: relative;
+  max-width: min(900px,78%);
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(4.1rem,6.8vw,6.8rem);
-  font-weight: 600; letter-spacing: -.072em; line-height: .98;
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: .98;
   text-wrap: pretty;
 }
-.particle-title { position: relative; isolation: isolate; }
-.particle-title > span { position: relative; z-index: 1; }
-.particle-title::before,.particle-title::after {
-  content: ""; position: absolute; z-index: 0; inset: -12% -7%;
-  pointer-events: none; opacity: .62;
-  background:
-    radial-gradient(circle, rgba(226,232,238,.9) 0 1px, transparent 1.8px) 8% 24% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(226,232,238,.75) 0 1px, transparent 1.8px) 92% 18% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(226,232,238,.7) 0 1px, transparent 1.8px) 72% 88% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(226,232,238,.65) 0 1px, transparent 1.8px) 18% 82% / 100% 100% no-repeat,
-    radial-gradient(circle, rgba(226,232,238,.55) 0 1px, transparent 1.8px) 54% 8% / 100% 100% no-repeat;
-  animation: title-particles-drift 12s ease-in-out infinite alternate;
+.particle-title { isolation: isolate; }
+.particle-title-text {
+  position: relative;
+  z-index: 2;
+  display: inline;
+  color: #F5F6F8;
+  text-shadow: 0 0 1px rgba(255,255,255,.28), 0 5px 28px rgba(220,226,232,.08);
 }
-.particle-title::after { opacity: .36; filter: blur(1px); transform: scale(1.04); animation-duration: 17s; animation-direction: alternate-reverse; }
-@keyframes title-particles-drift {
-  0% { translate: -3px 5px; rotate: -1deg; }
-  50% { translate: 4px -3px; rotate: 1deg; }
-  100% { translate: 2px 4px; rotate: 0deg; }
+.particle-title-text em {
+  color: #C8CED4;
+  font-style: normal;
+  font-weight: 700;
+}
+.title-particle-field {
+  position: absolute;
+  z-index: 1;
+  inset: -22% -12%;
+  pointer-events: none;
+  opacity: .72;
+  background-image:
+    radial-gradient(circle, rgba(245,248,252,.95) 0 1.25px, transparent 1.9px),
+    radial-gradient(circle, rgba(200,210,222,.82) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(245,248,252,.7) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(200,210,222,.7) 0 1.2px, transparent 2px);
+  background-size: 67px 59px, 91px 83px, 113px 97px, 149px 131px;
+  background-position: 0 0, 23px 31px, 57px 12px, 9px 72px;
+  mask-image: radial-gradient(ellipse at 48% 52%, #000 12%, rgba(0,0,0,.85) 48%, transparent 78%);
+  animation: title-particle-drift 16s linear infinite;
+}
+@keyframes title-particle-drift {
+  0% { background-position: 0 0, 23px 31px, 57px 12px, 9px 72px; transform: translate3d(-3px,3px,0); }
+  50% { background-position: 34px -28px, -18px 66px, 92px -24px, -36px 18px; transform: translate3d(4px,-3px,0); }
+  100% { background-position: 67px -59px, -68px 114px, 170px -109px, -140px -59px; transform: translate3d(-3px,3px,0); }
 }
 .hero-copy h1 em,.point-heading h2 em,.section-intro h2 em,.approach-heading h2 em,.contact-copy h2 em { color: var(--silver); font-style: normal; }
 .hero-lede { max-width: 490px; margin: 28px 0 0; color: var(--muted); font-size: clamp(14px,1.15vw,16px); line-height: 1.85; }
@@ -316,7 +335,7 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
   .point-layout,.approach-layout,.about-layout,.contact-layout { gap: 48px; }
   .capability-row { grid-template-columns: minmax(220px,.82fr) minmax(0,1fr) 32px; }
 }
-@media (max-width: 1100px) { .hero-copy h1 { font-size: clamp(3.9rem,6.8vw,6rem); font-weight: 600; } }
+@media (max-width: 1100px) { .hero-copy h1 { font-size: clamp(3.9rem,6.8vw,6rem); font-weight: 700; } }
 @media (max-width: 820px) {
   .container { width: min(100% - 48px, 720px); }
   .header-inner { height: 72px; }
@@ -403,7 +422,7 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .particle-title::before,.particle-title::after { animation: none; }
+  .title-particle-field { animation: none; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
@@ -427,12 +446,12 @@ h1,h2,h3,h4,.brand-lockup span { font-family: var(--font-display); font-optical-
 .contact-note a { font-size: 14px; }
 .footer-inner p,.footer-inner > span,.footer-inner > a:last-of-type { font-size: 12px; }
 @media (max-width: 820px) {
-  .hero-copy h1 { font-size: clamp(3.5rem,7.8vw,5.5rem); font-weight: 600; letter-spacing: -.07em; }
+  .hero-copy h1 { font-size: clamp(3.5rem,7.8vw,5.5rem); font-weight: 700; letter-spacing: -.06em; }
   .point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 15px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .hero-copy h1 { font-size: clamp(3.25rem,10.8vw,5rem); line-height: 1.01; letter-spacing: -.065em; font-weight: 600; }
+  .hero-copy h1 { font-size: clamp(3.25rem,10.8vw,5rem); line-height: 1.01; letter-spacing: -.055em; font-weight: 700; }
   .hero-lede { font-size: 15px; line-height: 1.75; }
   .button-primary,.button-text { font-size: 14px; }
   .point-heading h2 { font-size: clamp(2.65rem,9vw,4rem); }
@@ -447,7 +466,8 @@ h1,h2,h3,h4,.brand-lockup span { font-family: var(--font-display); font-optical-
   .contact-copy h2 { font-size: clamp(3.1rem,10.5vw,4.8rem); }
 }
 @media (max-width: 480px) {
-  .hero-copy h1 { font-size: clamp(2.9rem,11.4vw,3.65rem); font-weight: 600; letter-spacing: -.06em; }
+  .hero-copy h1 { font-size: clamp(2.9rem,11.4vw,3.65rem); font-weight: 700; letter-spacing: -.05em; }
+  .title-particle-field { opacity: .38; }
   .particle-title::before,.particle-title::after { opacity: .28; }
   .hero-lede { font-size: 14px; }
   .point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 14px; }
