@@ -4,10 +4,10 @@ import MobileNav from "@/components/layout/mobile-nav";
 import Reveal from "@/components/motion/reveal";
 
 const capabilities = [
-  { icon: Braces, title: "Software Engineering", text: "We design and build digital products, web platforms and the systems behind them. From the first product decision to the details that make software reliable, the work stays grounded in how people actually use it.", tags: "Product development · Web applications · Systems integration" },
-  { icon: ShieldCheck, title: "Cybersecurity", text: "Security belongs in the architecture, not at the end of a release. We consider application security, APIs, access and data protection throughout the way a product is designed and built.", tags: "Application security · Secure APIs · Data protection" },
-  { icon: BrainCircuit, title: "AI & Intelligent Systems", text: "We build practical AI features and connected workflows that help people do useful work. The focus is on relevant context, controlled actions and results that can be checked.", tags: "AI-enabled products · Agents · Workflow automation" },
-  { icon: Database, title: "Data & Infrastructure", text: "Good products need dependable foundations. We work on backend systems, data architecture and infrastructure that are easier to operate, understand and improve over time.", tags: "Backend systems · Data platforms · Cloud infrastructure" },
+  { icon: Braces, title: "Custom Software & Web Applications", text: "We engineer software around the way your business actually works. From application architecture to production-ready web platforms, we focus on maintainable code, dependable performance and room to grow.", tags: "Custom software · Web applications · Software architecture · Quality assurance" },
+  { icon: ShieldCheck, title: "Security-First Engineering", text: "Security is an engineering foundation, not a final checklist. We build protection into applications, APIs and system access from the start, with attention to privacy, identity and the risks introduced by connected services and AI.", tags: "Application security · Secure API development · Data privacy · Identity & access management · AI security" },
+  { icon: BrainCircuit, title: "Applied AI & Automation", text: "We turn useful AI capabilities into practical product features and workflows. From generative AI and retrieval-augmented generation to AI agents, the emphasis stays on relevant context, controlled actions and measurable outcomes.", tags: "Generative AI · AI agents · RAG · Intelligent workflow automation" },
+  { icon: Database, title: "Backend, Data & Cloud Systems", text: "We engineer the foundations that keep digital products connected and dependable: backend services, databases, integrations and cloud infrastructure designed for reliability, maintainability and secure operation.", tags: "Backend engineering · Database design · API & systems integration · Cloud · DevOps & CI/CD" },
 ];
 
 const approach = [
@@ -41,8 +41,8 @@ export default function Home() {
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <Reveal><h1>Technology should <em>move with intent.</em></h1></Reveal>
-              <Reveal delay={0.08}><p className="hero-lede">We build thoughtful digital products, secure software and intelligent systems for people working on meaningful problems.</p></Reveal>
+              <Reveal><h1>Engineering <em>what comes next.</em></h1></Reveal>
+              <Reveal delay={0.08}><p className="hero-lede">ANITHIUM engineers secure, intelligent and reliable software systems—from custom web applications and secure APIs to applied AI and connected workflows.</p></Reveal>
               <Reveal delay={0.15} className="hero-actions">
                 <a className="button-primary" href="#capabilities">What we do <ArrowDownRight size={17} /></a>
                 <a className="button-text" href="#about">Get to know us <ArrowUpRight size={16} /></a>
@@ -68,11 +68,11 @@ export default function Home() {
         <section className="point-section">
           <div className="container point-layout">
             <Reveal className="point-heading">
-              <h2>Build with clarity.<br /><em>Operate with confidence.</em></h2>
+              <h2>Build smarter.<br /><em>Secure better.</em></h2>
             </Reveal>
             <Reveal className="point-copy">
-              <p>ANITHIUM is an independent technology practice focused on the craft behind dependable digital products—from the first architectural decision to the systems that keep everything running.</p>
-              <p>We believe good engineering is thoughtful, security is part of the foundation, and technology should make difficult things easier to do.</p>
+              <p>ANITHIUM is an independent technology practice focused on engineering secure, intelligent and reliable software systems for real-world problems. We bring architecture, application security and practical AI together throughout the engineering lifecycle.</p>
+              <p>Security is not an afterthought. It shapes how we design applications, protect data, connect systems and bring AI into real products.</p>
             </Reveal>
           </div>
         </section>
@@ -81,7 +81,7 @@ export default function Home() {
           <div className="container">
             <Reveal className="section-intro">
               <h2>What we <em>work on.</em></h2>
-              <p>We bring product thinking and engineering together across the parts of technology that matter to your business.</p>
+              <p>From custom software and web applications to applied AI, secure integrations and cloud infrastructure, we focus on the engineering that makes technology useful and dependable.</p>
             </Reveal>
             <div className="capability-list">
               {capabilities.map((item) => {
@@ -101,8 +101,8 @@ export default function Home() {
         <section id="approach" className="approach-section">
           <div className="container approach-layout">
             <Reveal className="approach-heading">
-              <h2>Good technology is <em>intentional.</em></h2>
-              <p>We take the time to understand the problem before deciding what to build. The process stays open, practical and collaborative.</p>
+              <h2>Reliable systems are <em>engineered.</em></h2>
+              <p>We understand the real-world problem first, then make the architectural and security decisions that shape a practical solution. We build, verify and improve with reliability in mind.</p>
             </Reveal>
             <div className="approach-list">
               {approach.map((item) => (
@@ -118,11 +118,11 @@ export default function Home() {
         <section id="about" className="about-section">
           <div className="container about-layout">
             <Reveal className="about-heading">
-              <h2>A small, focused technology company.</h2>
+              <h2>An independent technology practice, built around engineering.</h2>
             </Reveal>
             <Reveal className="about-copy">
-              <p>ANITHIUM brings engineering discipline and a security-first mindset to digital work. We value clear thinking, careful execution and systems that earn trust over time.</p>
-              <p>We work across software, security, AI and infrastructure—bringing the right pieces together instead of reaching for complexity for its own sake.</p>
+              <p>ANITHIUM works across custom software development, web applications, applied AI, secure engineering and cloud systems. Our focus is on solutions that go beyond prototypes—systems designed with security, scalability, reliability and maintainability in mind.</p>
+              <p>Our approach combines thoughtful architecture, responsible AI adoption, practical problem-solving and security-conscious engineering. From data protection and access control to reliable integrations, we consider the whole system—not just the feature being built.</p>
               <div className="principles">
                 <span>Clarity over noise</span>
                 <span>Security by design</span>
@@ -153,7 +153,7 @@ export default function Home() {
               <Image src="/images/anithium-symbol-white.svg" alt="" width={26} height={26} />
               <span>ANITHIUM</span>
             </a>
-            <p>Independent technology. Built with care.</p>
+            <p>Build Smarter. Secure Better. Engineer What’s Next.</p>
             <a href="https://www.linkedin.com/company/anithium/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
             <span>© {new Date().getFullYear()} ANITHIUM</span>
           </div>
