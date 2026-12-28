@@ -1,0 +1,8 @@
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner { display: flex; min-height: 88px; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-brand img { width: 25px; height: 25px; }
+.footer-brand span { font-size: 11px; }
+.footer-inner p,.footer-inner > span,.footer-inner > a:last-of-type { margin: 0; color: var(--soft); font-size: 11px; }
+.footer-inner > a:last-of-type { display: inline-flex; align-items: center; gap: 6px; }
+.footer-inner > a:last-of-type:hover { color: var(--text); }

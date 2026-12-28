@@ -1,0 +1,16 @@
+/* Navigation */
+.site-header { position: relative; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(9,11,14,.94); }
+.header-inner { display: flex; height: 76px; align-items: center; justify-content: space-between; gap: 28px; }
+.brand-lockup { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-lockup img { width: 30px; height: 30px; object-fit: contain; }
+.brand-lockup span { font-size: 13px; font-weight: 650; letter-spacing: .14em; }
+.desktop-nav { display: flex; align-items: center; gap: clamp(22px,3vw,42px); }
+.desktop-nav a,.header-cta { color: var(--muted); font-size: 12px; transition: color .2s ease; }
+.desktop-nav a:hover,.header-cta:hover { color: var(--text); }
+.header-cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--silver); color: var(--text); }
+.mobile-menu { display: none; }
+.mobile-menu-trigger { color: var(--text); border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; }
+.mobile-menu-trigger:hover { border-color: var(--silver); }
+.mobile-menu-panel { border: 1px solid var(--line-strong); background: var(--surface-raised); box-shadow: 0 18px 45px rgba(0,0,0,.4); }
+.menu-link { display: block; padding: 13px 14px; color: var(--muted); font-size: 13px; }
+.menu-link:hover { color: var(--text); background: rgba(255,255,255,.04); }
