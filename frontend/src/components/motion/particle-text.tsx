@@ -48,7 +48,7 @@ export default function ParticleText() {
       context.clearRect(0, 0, width, height);
 
       const mobile = width < 600;
-      const fontSize = Math.min(mobile ? 54 : 94, stageRect.width * (mobile ? 0.105 : 0.096));
+      const fontSize = Math.min(mobile ? 57 : 100, stageRect.width * (mobile ? 0.112 : 0.102));
       const lineHeight = fontSize * 1.02;
       context.font = `800 ${fontSize}px ${getComputedStyle(stage).fontFamily}`;
       context.textBaseline = "alphabetic";
