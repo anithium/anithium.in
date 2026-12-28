@@ -2,7 +2,7 @@
 
 The official website for ANITHIUM, an independent technology and innovation company.
 
-The website presents the company's identity, perspective, guiding principles, and contact information.
+The website presents the company's identity, capabilities, approach, and contact information.
 
 ## Frontend
 
@@ -33,27 +33,52 @@ npm run typecheck
 npm run build
 ```
 
-### Production
-
-```bash
-npm run build
-npm run start
-```
-
-## Project structure
+### Project structure
 
 ```text
 frontend/
   public/
-    images/
+    images/                 # Brand marks and static image assets
   src/
     app/
-      globals.css
-      layout.tsx
-      page.tsx
+      globals.css           # Global design system and responsive styles
+      layout.tsx            # Root layout, fonts and SEO metadata
+      page.tsx              # Homepage composition (sections assembled here)
       robots.ts
       sitemap.ts
+    components/
+      layout/
+        site-header.tsx     # Desktop header and mobile navigation shell
+        mobile-nav.tsx      # Mobile menu interaction
+        site-footer.tsx     # Global footer
+      motion/
+        ambient-world.tsx   # Optional ambient particle background
+        particle-text.tsx   # Homepage hero particle-forming headline
+        reveal.tsx          # Reusable in-view reveal animation
+        scroll-effects.tsx  # Scroll-triggered effects
+      sections/
+        hero-section.tsx
+        point-of-view-section.tsx
+        capabilities-section.tsx
+        approach-section.tsx
+        about-section.tsx
+        contact-section.tsx
+    data/
+      site-content.ts       # Editable capabilities and approach content
   package.json
   next.config.ts
   tsconfig.json
 ```
+
+## Where to make changes
+
+- **Homepage content and section order:** `frontend/src/app/page.tsx`
+- **Hero headline particle animation:** `frontend/src/components/motion/particle-text.tsx`
+- **Hero and orbital illustration:** `frontend/src/components/sections/hero-section.tsx`
+- **Capabilities and approach text:** `frontend/src/data/site-content.ts`
+- **Individual section copy/layout:** matching file under `frontend/src/components/sections/`
+- **Header and mobile navigation:** `frontend/src/components/layout/`
+- **Fonts, colours, spacing and responsive styling:** `frontend/src/app/globals.css`
+- **SEO metadata and global font loading:** `frontend/src/app/layout.tsx`
+
+Keep each page section self-contained. Add new homepage sections under `components/sections/`, then import and arrange them in `app/page.tsx`.
