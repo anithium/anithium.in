@@ -55,9 +55,10 @@ export default function ParticleText() {
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       const mobile = width < 600;
+      const displayFont = getComputedStyle(canvas).fontFamily;
       const fontSize = Math.min(mobile ? 58 : 94, width * (mobile ? 0.112 : 0.092));
       const lineHeight = fontSize * 1.02;
-      context.font = `700 ${fontSize}px "Space Grotesk", Arial, sans-serif`;
+      context.font = `700 ${fontSize}px ${displayFont}`;
       const lines = wrapText(context, copy, width - (mobile ? 8 : 18));
       const totalHeight = lines.length * lineHeight;
       const top = (height - totalHeight) / 2 + fontSize * 0.82;
