@@ -12,11 +12,12 @@
   --accent: #E6E9ED;
   --line: rgba(191,198,201,.16);
   --line-strong: rgba(191,198,201,.28);
-  --font-body: var(--font-space-grotesk), Arial, sans-serif;
+  --font-body: var(--font-inter), Arial, sans-serif;
+  --font-display: var(--font-space-grotesk), Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 button,a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -377,4 +378,53 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Typography system: expressive display + highly legible interface text */
+h1,h2,h3,h4,.brand-lockup span { font-family: var(--font-display); font-optical-sizing: auto; }
+.hero-copy h1 { font-size: clamp(3.6rem,6.3vw,6.5rem); line-height: .99; letter-spacing: -.075em; font-weight: 500; }
+.hero-lede { font-size: clamp(15px,1.12vw,17px); line-height: 1.8; }
+.desktop-nav a,.header-cta { font-size: 13px; }
+.button-primary,.button-text { font-size: 13px; }
+.point-heading h2 { font-size: clamp(2.8rem,5.2vw,5rem); line-height: 1.04; letter-spacing: -.065em; }
+.point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 15px; line-height: 1.85; }
+.section-intro h2,.approach-heading h2 { font-size: clamp(2.9rem,5.6vw,5.5rem); line-height: 1.02; letter-spacing: -.07em; }
+.capability-title h3 { font-size: clamp(18px,1.55vw,21px); line-height: 1.3; }
+.capability-detail p { font-size: 14px; line-height: 1.8; }
+.capability-detail span { font-size: 12px; line-height: 1.65; }
+.approach-item h3 { font-size: 17px; line-height: 1.4; }
+.approach-item p,.contact-note p { font-size: 14px; line-height: 1.8; }
+.principles span { font-size: 12px; }
+.contact-copy h2 { font-size: clamp(3.25rem,6.5vw,6.1rem); line-height: 1; letter-spacing: -.075em; }
+.contact-note a { font-size: 14px; }
+.footer-inner p,.footer-inner > span,.footer-inner > a:last-of-type { font-size: 12px; }
+@media (max-width: 820px) {
+  .hero-copy h1 { font-size: clamp(3.45rem,7.8vw,5.4rem); }
+  .point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero-copy h1 { font-size: clamp(3.25rem,10.8vw,5rem); line-height: 1.01; letter-spacing: -.07em; }
+  .hero-lede { font-size: 15px; line-height: 1.75; }
+  .button-primary,.button-text { font-size: 14px; }
+  .point-heading h2 { font-size: clamp(2.65rem,9vw,4rem); }
+  .point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 15px; line-height: 1.8; }
+  .section-intro h2,.approach-heading h2 { font-size: clamp(2.8rem,9.5vw,4.25rem); }
+  .capability-title h3 { font-size: 18px; }
+  .capability-detail p { font-size: 14px; }
+  .capability-detail span { font-size: 12px; }
+  .approach-item h3 { font-size: 16px; }
+  .approach-item p,.contact-note p { font-size: 14px; }
+  .about-heading h2 { font-size: clamp(2.65rem,9vw,4rem); }
+  .contact-copy h2 { font-size: clamp(3.1rem,10.5vw,4.8rem); }
+}
+@media (max-width: 480px) {
+  .hero-copy h1 { font-size: clamp(2.9rem,11.4vw,3.65rem); }
+  .hero-lede { font-size: 14px; }
+  .point-copy p,.about-copy p,.section-intro > p,.approach-heading > p,.contact-copy > p { font-size: 14px; }
+  .section-intro h2,.approach-heading h2 { font-size: clamp(2.6rem,10vw,3.45rem); }
+  .capability-detail p { font-size: 14px; }
+  .contact-copy h2 { font-size: clamp(2.85rem,11.2vw,3.8rem); }
+  .footer-inner p,.footer-inner > span,.footer-inner > a:last-of-type { font-size: 12px; }
 }
