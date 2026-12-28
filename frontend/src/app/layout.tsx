@@ -6,12 +6,12 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anithium.in"),
-  title: { default: "ANITHIUM — Independent Technology Practice", template: "%s | ANITHIUM" },
-  description: "ANITHIUM works across software engineering, cybersecurity, applied AI and dependable digital systems.",
+  title: { default: "ANITHIUM — Engineering What Comes Next", template: "%s | ANITHIUM" },
+  description: "ANITHIUM is an independent technology practice engineering secure, intelligent and reliable software systems through custom software, web applications, applied AI, application security and cloud engineering.",
   applicationName: "ANITHIUM",
   openGraph: {
-    title: "ANITHIUM — Independent Technology Practice",
-    description: "Thoughtful software, secure systems and applied AI built around real problems.",
+    title: "ANITHIUM — Engineering What Comes Next",
+    description: "Engineering secure, intelligent and reliable software systems. Custom software, applied AI, secure APIs and cloud infrastructure.",
     url: "https://anithium.in",
     siteName: "ANITHIUM",
     type: "website",
