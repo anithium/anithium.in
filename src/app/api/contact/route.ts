@@ -48,7 +48,6 @@ export async function POST(request: Request) {
     );
   }
 
-  // Silently accept bot submissions without sending email.
   if (parsed.data.website) return json("Thanks — your message has been received.", 200);
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -71,7 +70,7 @@ export async function POST(request: Request) {
     "",
     "Message:",
     message
-  ].join("\\n");
+  ].join("\n");
 
   try {
     const response = await fetch("https://api.resend.com/emails", {

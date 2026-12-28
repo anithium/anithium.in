@@ -6,7 +6,7 @@ import "@/styles/globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-family-sans", display: "swap" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-family-mono", display: "swap" });
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url).replace(/\\/$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url).replace(/\/$/, "");
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -49,13 +49,12 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const structuredData = JSON.stringify(organizationSchema).replace(/</g, "\\u003c");
+
   return (
     <html lang="en" className={`${manrope.variable} ${mono.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\\\u003c") }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
         {children}
       </body>
     </html>
