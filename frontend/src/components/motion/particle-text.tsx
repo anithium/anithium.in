@@ -35,9 +35,12 @@ export default function ParticleText() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const buildParticles = (initial: boolean) => {
-      const rect = stage.getBoundingClientRect();
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const stageRect = stage.getBoundingClientRect();
+      const hero = stage.closest<HTMLElement>(".hero-section");
+      const heroRect = hero?.getBoundingClientRect();
+      if (!heroRect) return;
+      width = heroRect.width;
+      height = heroRect.height;
       pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
@@ -45,7 +48,7 @@ export default function ParticleText() {
       context.clearRect(0, 0, width, height);
 
       const mobile = width < 600;
-      const fontSize = Math.min(mobile ? 57 : 100, rect.width * (mobile ? 0.112 : 0.102));
+      const fontSize = Math.min(mobile ? 54 : 94, stageRect.width * (mobile ? 0.105 : 0.096));
       const lineHeight = fontSize * 1.02;
       context.font = `800 ${fontSize}px ${getComputedStyle(stage).fontFamily}`;
       context.textBaseline = "alphabetic";
@@ -55,7 +58,7 @@ export default function ParticleText() {
       let line = "";
       for (const word of words) {
         const candidate = line ? `${line} ${word}` : word;
-        if (line && context.measureText(candidate).width > rect.width - 8) {
+        if (line && context.measureText(candidate).width > stageRect.width - 12) {
           lines.push(line);
           line = word;
         } else {
@@ -65,9 +68,11 @@ export default function ParticleText() {
       if (line) lines.push(line);
 
       const totalHeight = lines.length * lineHeight;
-      const firstBaseline = rect.top + (rect.height - totalHeight) / 2 + fontSize * 0.84;
+      const stageLeft = stageRect.left - heroRect.left;
+      const stageTop = stageRect.top - heroRect.top;
+      const firstBaseline = stageTop + (stageRect.height - totalHeight) / 2 + fontSize * 0.84;
       lines.forEach((text, index) => {
-        context.fillText(text, rect.left, firstBaseline + index * lineHeight);
+        context.fillText(text, stageLeft, firstBaseline + index * lineHeight);
       });
 
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
