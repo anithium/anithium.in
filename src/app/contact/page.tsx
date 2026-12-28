@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
+import { PageLayout } from "@/components/layout/page-layout";
+import { PageIntro } from "@/components/ui/page-intro";
+
+export const metadata: Metadata = { title: "Contact", description: "Start a conversation with ANITHIUM about software engineering, applied AI or digital product development." };
+
+export default function ContactPage() {
+  return <PageLayout>
+    <PageIntro eyebrow="Contact / Start a conversation" title={<>Every good project<br />starts with a <span className="text-brand">conversation.</span></>} description="Tell us what you are thinking about, what you are trying to solve or where your current system is getting in the way." note="No pitch deck required." />
+    <section className="bg-surface py-16 md:py-24"><div className="mx-auto grid max-w-[var(--content-width)] gap-12 px-[var(--page-gutter)] md:grid-cols-[1fr_1fr]"><div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">Reach ANITHIUM</p><h2 className="mt-5 max-w-lg text-3xl font-semibold tracking-[-0.05em]">A little context is a good place to begin.</h2><p className="mt-5 max-w-md text-sm leading-7 text-muted">For now, the best way to reach us is through our official LinkedIn page. Share a short note about your idea or challenge and we can take it from there.</p></div><div className="space-y-4"><Link href="https://www.linkedin.com/company/anithium/" target="_blank" rel="noreferrer" className="group flex items-center justify-between rounded-2xl border border-border bg-background p-6 transition-colors hover:border-brand"><span className="flex items-center gap-4"><span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand"><Linkedin size={21} aria-hidden="true" /></span><span><span className="block text-sm font-semibold">ANITHIUM on LinkedIn</span><span className="mt-1 block text-xs text-muted">Company updates and direct contact</span></span></span><ArrowUpRight size={19} className="text-brand transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" /></Link><div className="rounded-2xl border border-border p-6"><span className="flex items-center gap-4"><span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand"><Mail size={21} aria-hidden="true" /></span><span><span className="block text-sm font-semibold">Email contact</span><span className="mt-1 block text-xs leading-5 text-muted">A direct email address will be published after the official inbox is configured.</span></span></span></div><p className="px-1 text-[11px] leading-5 text-muted">We have intentionally not published an unverified email address or a non-functional contact form.</p></div></div></section>
+  </PageLayout>;
+}
