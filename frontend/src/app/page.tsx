@@ -41,7 +41,7 @@ export default function Home() {
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <Reveal><h1 className="particle-title"><span>Engineering <em>what comes next.</em></span></h1></Reveal>
+              <Reveal><h1 className="particle-title"><span className="particle-title-text">Engineering <em>what comes next.</em></span><span className="title-particle-field" aria-hidden="true" /></h1></Reveal>
               <Reveal delay={0.08}><p className="hero-lede">ANITHIUM engineers secure, intelligent and reliable software systems—from custom web applications and secure APIs to applied AI and connected workflows.</p></Reveal>
               <Reveal delay={0.15} className="hero-actions">
                 <a className="button-primary" href="#capabilities">What we do <ArrowDownRight size={17} /></a>
