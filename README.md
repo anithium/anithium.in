@@ -34,6 +34,8 @@ pnpm typecheck
 pnpm build
 ```
 
+For the complete hosting, DNS, environment setup and launch checklist, see [DEPLOYMENT.md](./DEPLOYMENT.md).
+
 ## Routes
 - `/` — Homepage
 - `/capabilities` — Services overview
