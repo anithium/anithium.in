@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 import { contactSchema } from "@/lib/validation/contact";
 
 export const runtime = "nodejs";
@@ -7,6 +8,77 @@ const json = (message: string, status: number) =>
   NextResponse.json({ message }, { status });
 
 const MAX_BODY_BYTES = 12_000;
+const RATE_LIMIT = 5;
+const RATE_WINDOW_SECONDS = 60;
+
+async function readLimitedBody(request: Request): Promise<string | null> {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > MAX_BODY_BYTES) return null;
+  if (!request.body) return "";
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(body);
+  } catch {
+    return null;
+  }
+}
+
+async function checkRateLimit(request: Request): Promise<"allowed" | "limited" | "unavailable"> {
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!redisUrl || !redisToken) return "unavailable";
+
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  const clientIp = forwardedFor?.split(",")[0]?.trim() || request.headers.get("x-real-ip");
+  if (!clientIp) return "unavailable";
+
+  const ipHash = createHash("sha256").update(clientIp).digest("hex");
+  const key = `anithium:contact:rate:${ipHash}`;
+  const script = "local count = redis.call('INCR', KEYS[1]); if count == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]); end; return count";
+
+  try {
+    const response = await fetch(`${redisUrl.replace(/\/$/, "")}/`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${redisToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify(["EVAL", script, "1", key, String(RATE_WINDOW_SECONDS)]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(2_500)
+    });
+    if (!response.ok) return "unavailable";
+
+    const result = (await response.json()) as { result?: number; error?: string };
+    if (result.error || typeof result.result !== "number") return "unavailable";
+    return result.result > RATE_LIMIT ? "limited" : "allowed";
+  } catch {
+    return "unavailable";
+  }
+}
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -22,16 +94,8 @@ export async function POST(request: Request) {
     }
   }
 
-  let rawBody: string;
-  try {
-    rawBody = await request.text();
-  } catch {
-    return json("Please submit a valid message.", 400);
-  }
-
-  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-    return json("Your message is too large.", 413);
-  }
+  const rawBody = await readLimitedBody(request);
+  if (rawBody === null) return json("Your message is too large or invalid. Please try again.", 413);
 
   let payload: unknown;
   try {
@@ -49,6 +113,18 @@ export async function POST(request: Request) {
   }
 
   if (parsed.data.website) return json("Thanks — your message has been received.", 200);
+
+  const rateLimit = await checkRateLimit(request);
+  if (rateLimit === "limited") {
+    return NextResponse.json(
+      { message: "Too many messages have been sent. Please wait a minute and try again." },
+      { status: 429, headers: { "Retry-After": String(RATE_WINDOW_SECONDS) } }
+    );
+  }
+  if (rateLimit === "unavailable") {
+    console.error("Contact rate limiting is unavailable; message delivery was blocked.");
+    return json("The contact form is temporarily unavailable. Please reach us through LinkedIn.", 503);
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;

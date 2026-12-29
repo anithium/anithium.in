@@ -29,6 +29,7 @@ Open http://localhost:3000.
 ## Quality checks
 ```bash
 pnpm lint
+pnpm test
 pnpm typecheck
 pnpm build
 ```
@@ -61,16 +62,18 @@ public/         Static brand assets, images and icons
 tests/          Unit and end-to-end tests
 ```
 
-## Contact delivery setup
+## Contact delivery and rate limiting
 The contact form sends messages through the Resend email API. Configure these server-only variables in your deployment environment:
 
 - `RESEND_API_KEY` — Resend API key
 - `CONTACT_TO_EMAIL` — inbox that receives enquiries
 - `CONTACT_FROM_EMAIL` — verified sender address/domain in Resend
+- `UPSTASH_REDIS_REST_URL` — Upstash Redis REST endpoint
+- `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis REST token
 
-Copy `.env.example` to `.env.local` for local development. Until all three values are configured, the endpoint returns a clear configuration error and the contact page keeps the official LinkedIn fallback. Do not expose these values with a `NEXT_PUBLIC_` prefix or commit real credentials.
+Copy `.env.example` to `.env.local` for local development. Keep all credentials server-side; never prefix them with `NEXT_PUBLIC_` or commit real secrets. The contact endpoint fails closed if the shared rate-limit service is missing or unavailable, so production email delivery requires all five variables.
 
-The endpoint validates input on the server, checks browser request origins, limits request-body size, times out the email provider request and includes a honeypot field. Configure rate limiting at the hosting edge or through a shared rate-limit service before a public launch; this application does not claim to provide distributed rate limiting.
+The endpoint applies same-origin checks when an Origin header is present, bounded streaming request-body reads, Zod validation, a honeypot, a shared Redis fixed-window limit of five submissions per IP per minute, and provider timeouts. Client IP values are hashed before being used in Redis keys. The hosting platform must provide trustworthy `x-forwarded-for` or `x-real-ip` headers; verify this in the deployment environment.
 
 ## Security and SEO
 - Security headers are configured centrally in `next.config.ts`.
@@ -79,7 +82,7 @@ The endpoint validates input on the server, checks browser request origins, limi
 - Organization structured data is emitted from the root layout.
 - Canonical URLs and social metadata use the configured public site URL.
 
-Before launch, verify the live domain, deploy HTTPS, confirm the HSTS policy matches the final subdomain setup, test all routes and forms, and configure edge rate limiting and monitoring.
+Before launch, verify the live domain, deploy HTTPS, confirm the HSTS policy matches the final subdomain setup, test all routes and forms, and configure monitoring and alerts for contact delivery and Redis availability.
 
 ## Content and trust
 The work page distinguishes in-house explorations from public client case studies. No client names, testimonials, certifications or performance claims are invented. The ANITHIUM symbol in the repository is a provisional placeholder pending replacement with the supplied original brand asset.
