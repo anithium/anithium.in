@@ -3,6 +3,7 @@ import { articles } from "../../src/content/insights/articles";
 import { products } from "../../src/content/products/products";
 import { services } from "../../src/content/services/services";
 import sitemap from "../../src/app/sitemap";
+import { siteNavigation } from "../../src/config/navigation";
 
 function expectUniqueSlugs(items: { slug: string }[]) {
   const slugs = items.map((item) => item.slug);
@@ -28,6 +29,12 @@ describe("published content routes", () => {
     for (const article of articles) {
       expect(urls.has(`https://anithium.com/insights/${article.slug}`)).toBe(true);
     }
+  });
+
+  it("keeps primary navigation links pointed at published routes", () => {
+    const staticRoutes = new Set(["/capabilities", "/work", "/products", "/insights", "/approach", "/about"]);
+    expect(siteNavigation.map((item) => item.href)).toEqual([...staticRoutes]);
+    for (const item of siteNavigation) expect(staticRoutes.has(item.href)).toBe(true);
   });
 
   it("uses valid publication dates for article metadata", () => {
