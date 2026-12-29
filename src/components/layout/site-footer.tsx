@@ -3,9 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 
 const footerLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/anithium/", external: true },
-  { label: "Capabilities", href: "#capabilities", external: false },
-  { label: "Products", href: "#products", external: false },
-  { label: "Contact", href: "#contact", external: false }
+  { label: "Capabilities", href: "/#capabilities", external: false },
+  { label: "Products", href: "/#products", external: false },
+  { label: "Contact", href: "/#contact", external: false }
 ];
 
 export function SiteFooter() {
