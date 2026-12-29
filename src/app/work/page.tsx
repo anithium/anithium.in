@@ -10,7 +10,20 @@ import { products } from "@/content/products/products";
 export const metadata: Metadata = {
   title: "Work",
   description: "Explore the independent products and engineering work taking shape at ANITHIUM.",
-  alternates: { canonical: "/work" }
+  alternates: { canonical: "https://anithium.com/work" },
+  openGraph: {
+    type: "website",
+    title: "Work | ANITHIUM",
+    description: "Independent products and engineering work taking shape at ANITHIUM.",
+    url: "https://anithium.com/work",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "ANITHIUM — Engineering What Comes Next" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Work | ANITHIUM",
+    description: "Independent products and engineering work taking shape at ANITHIUM.",
+    images: ["/og-image.svg"]
+  }
 };
 
 export default function WorkPage() {

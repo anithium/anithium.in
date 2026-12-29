@@ -6,7 +6,14 @@ import { PageIntro } from "@/components/ui/page-intro";
 export const metadata: Metadata = {
   title: "Privacy",
   description: "Learn how ANITHIUM handles information submitted through its website contact form.",
-  alternates: { canonical: "/privacy" }
+  alternates: { canonical: "https://anithium.com/privacy" },
+  openGraph: {
+    type: "website",
+    title: "Privacy | ANITHIUM",
+    description: "How ANITHIUM handles information submitted through its website contact form.",
+    url: "https://anithium.com/privacy"
+  },
+  robots: { index: true, follow: true }
 };
 
 const sections = [
