@@ -4,10 +4,13 @@ import { ArrowUpRight, Linkedin } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageLayout } from "@/components/layout/page-layout";
 import { PageIntro } from "@/components/ui/page-intro";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a conversation with ANITHIUM about software engineering, applied AI or digital product development."
+  description: "Start a conversation with ANITHIUM about software engineering, applied AI or digital product development.",
+  alternates: { canonical: `${siteConfig.url}/contact` },
+  openGraph: { title: "Contact | ANITHIUM", description: "Start a conversation about engineering, applied AI or digital products.", url: `${siteConfig.url}/contact`, type: "website" }
 };
 
 export default function ContactPage() {

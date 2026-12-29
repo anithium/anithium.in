@@ -5,8 +5,9 @@ import { PageLayout } from "@/components/layout/page-layout";
 import { PageIntro } from "@/components/ui/page-intro";
 import { CtaBand } from "@/components/ui/cta-band";
 import { products } from "@/content/products/products";
+import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = { title: "Products", description: "Discover independent software products being developed by ANITHIUM." };
+export const metadata: Metadata = { title: "Products", description: "Discover independent software products being developed by ANITHIUM.", alternates: { canonical: `${siteConfig.url}/products` }, openGraph: { title: "Products | ANITHIUM", description: "Independent software products being developed by ANITHIUM.", url: `${siteConfig.url}/products`, type: "website" } };
 
 const productIcons = { "anithium-social": Share2, "anithium-motion-studio": Clapperboard };
 

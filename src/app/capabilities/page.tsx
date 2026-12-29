@@ -5,10 +5,13 @@ import { PageLayout } from "@/components/layout/page-layout";
 import { PageIntro } from "@/components/ui/page-intro";
 import { CtaBand } from "@/components/ui/cta-band";
 import { services } from "@/content/services/services";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Capabilities",
-  description: "Explore ANITHIUM's software engineering, applied AI, security engineering and automation capabilities."
+  description: "Explore ANITHIUM's software engineering, applied AI, security engineering and automation capabilities.",
+  alternates: { canonical: `${siteConfig.url}/capabilities` },
+  openGraph: { title: "Capabilities | ANITHIUM", description: "Software engineering, applied AI, security and automation.", url: `${siteConfig.url}/capabilities`, type: "website" }
 };
 
 export default function CapabilitiesPage() {
