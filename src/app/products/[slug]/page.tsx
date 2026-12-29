@@ -7,6 +7,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { CtaBand } from "@/components/ui/cta-band";
 import { ProductArtwork } from "@/components/products/product-artwork";
 import { getProduct, products } from "@/content/products/products";
+import { siteConfig } from "@/config/site";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,26 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return { title: "Product not found" };
-  return { title: product.name, description: product.summary, alternates: { canonical: `/products/${product.slug}` } };
+  const canonical = `${siteConfig.url}/products/${product.slug}`;
+  return {
+    title: product.name,
+    description: product.summary,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      url: canonical,
+      title: `${product.name} | ANITHIUM`,
+      description: product.summary,
+      siteName: siteConfig.name,
+      images: [{ url: siteConfig.assets.socialPreview, width: 1200, height: 630, alt: `${product.name} by ANITHIUM` }]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | ANITHIUM`,
+      description: product.summary,
+      images: [siteConfig.assets.socialPreview]
+    }
+  };
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
