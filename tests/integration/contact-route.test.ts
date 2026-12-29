@@ -153,4 +153,34 @@ describe("POST /api/contact", () => {
 
     expect(response.status).toBe(502);
   });
+  it("returns 429 with Retry-After when the IP exceeds the rate limit", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: 6 }), { status: 200 })));
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("60");
+  });
+
+  it("fails closed when Redis is unavailable", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Redis unavailable")));
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+    expect(response.status).toBe(503);
+  });
+
+  it("fails closed when rate-limit configuration is missing", async () => {
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+    expect(response.status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when Redis returns an invalid response", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: "invalid" }), { status: 200 })));
+    const response = await POST(makeRequest(JSON.stringify(validContact)));
+    expect(response.status).toBe(503);
+  });
 });

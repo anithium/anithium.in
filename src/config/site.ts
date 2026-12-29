@@ -8,6 +8,6 @@ export const siteConfig = {
   assets: {
     symbol: "/brand/anithium-symbol.svg",
     symbolLight: "/brand/anithium-symbol-light.svg",
-    socialPreview: "/og-image.svg"
+    socialPreview: "/og-image.png"
   }
 } as const;

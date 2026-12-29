@@ -1,17 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "@/components/ui/brand-mark";
-
-const footerLinks = [
-  { label: "Capabilities", href: "/capabilities" },
-  { label: "Work", href: "/work" },
-  { label: "Products", href: "/products" },
-  { label: "Insights", href: "/insights" },
-  { label: "About", href: "/about" },
-  { label: "Our approach", href: "/approach" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy" }
-];
+import { footerNavigation } from "@/config/navigation";
 
 export function SiteFooter() {
   return (
@@ -27,8 +17,7 @@ export function SiteFooter() {
           <div className="flex flex-col justify-end md:items-end">
             <p className="max-w-sm text-sm leading-7 text-[#B6C9C1] md:text-right">Engineering services and independent products, brought together by curiosity, clarity and care for the details.</p>
             <nav aria-label="Footer navigation" className="mt-8 grid w-full grid-cols-2 gap-x-8 gap-y-4 border-t border-dark-border pt-6 sm:grid-cols-3 md:max-w-md md:justify-items-end">
-              {footerLinks.map((link) => <Link key={link.label} href={link.href} className="text-sm text-[#F3F1EA] transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{link.label}</Link>)}
-              <Link href="https://www.linkedin.com/company/anithium/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-[#F3F1EA] transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></Link>
+              {footerNavigation.map((link) => <Link key={link.label} href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noreferrer" : undefined} className="text-sm text-[#F3F1EA] transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{link.label}{link.href.startsWith("http") ? <ArrowUpRight size={13} aria-hidden="true" /> : null}</Link>)}
             </nav>
           </div>
         </div>

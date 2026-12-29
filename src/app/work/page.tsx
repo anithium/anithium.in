@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     title: "Work | ANITHIUM",
     description: "Independent products and engineering work taking shape at ANITHIUM.",
     url: "https://anithium.com/work",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "ANITHIUM — Engineering What Comes Next" }]
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ANITHIUM — Engineering What Comes Next" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "Work | ANITHIUM",
     description: "Independent products and engineering work taking shape at ANITHIUM.",
-    images: ["/og-image.svg"]
+    images: ["/og-image.png"]
   }
 };
 
