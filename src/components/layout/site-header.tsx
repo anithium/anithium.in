@@ -17,7 +17,7 @@ export function SiteHeader() {
       <header className="relative z-50 border-b border-border/80 bg-background">
         <div className="mx-auto flex max-w-[var(--content-width)] items-center justify-between px-[var(--page-gutter)] py-4">
           <Link href="/" aria-label="ANITHIUM home" className="group inline-flex items-center gap-3">
-            <BrandMark className="size-10 object-contain transition-transform duration-300 group-hover:rotate-[-5deg]" />
+            <BrandMark priority className="size-10 object-contain transition-transform duration-300 group-hover:rotate-[-5deg]" />
             <span className="text-[13px] font-bold tracking-[0.2em]">ANITHIUM<span className="text-brand">.</span></span>
           </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
