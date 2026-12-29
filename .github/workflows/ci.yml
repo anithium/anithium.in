@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -29,6 +31,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
+
+      - name: Scan repository history for leaked secrets
+        run: docker run --rm -v "$PWD:/path" ghcr.io/gitleaks/gitleaks:latest detect --source=/path --redact --exit-code=1
 
       - name: Dependency security audit
         run: pnpm audit --audit-level high
