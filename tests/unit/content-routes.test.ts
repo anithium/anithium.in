@@ -76,4 +76,21 @@ describe("published content routes", () => {
       expect(Number.isNaN(Date.parse(article.publishedAt))).toBe(false);
     }
   });
+  it("keeps core keyboard and assistive-technology affordances in place", () => {
+    const header = readFileSync(join(process.cwd(), "src/components/layout/site-header.tsx"), "utf8");
+    const home = readFileSync(join(process.cwd(), "src/app/page.tsx"), "utf8");
+    const form = readFileSync(join(process.cwd(), "src/components/forms/contact-form.tsx"), "utf8");
+    const styles = readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8");
+
+    expect(header).toMatch(/Skip to main content/);
+    expect(header).toMatch(/aria-label="Main navigation"/);
+    expect(header).toMatch(/aria-label="Mobile navigation"/);
+    expect(header).toMatch(/aria-controls="mobile-navigation"/);
+    expect(home).toMatch(/<main id="main-content"/);
+    expect(form).toMatch(/aria-busy=/);
+    expect(form).toMatch(/aria-live=/);
+    expect(form).toMatch(/aria-describedby=/);
+    expect(styles).toMatch(/prefers-reduced-motion: reduce/);
+    expect(styles).toMatch(/:focus-visible/);
+  });
 });
