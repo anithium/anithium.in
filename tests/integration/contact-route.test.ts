@@ -11,7 +11,7 @@ const validContact = {
 
 function makeRequest(
   body: string,
-  headers: Record<string, string> = { "content-type": "application/json" }
+  headers: Record<string, string> = { "content-type": "application/json", "x-forwarded-for": "203.0.113.10" }
 ) {
   return new Request("http://localhost:3000/api/contact", {
     method: "POST",
@@ -32,6 +32,8 @@ describe("POST /api/contact", () => {
     vi.stubEnv("RESEND_API_KEY", "");
     vi.stubEnv("CONTACT_TO_EMAIL", "");
     vi.stubEnv("CONTACT_FROM_EMAIL", "");
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://redis.example");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "test_redis_token");
   });
 
   afterEach(() => {
@@ -99,14 +101,14 @@ describe("POST /api/contact", () => {
     vi.stubEnv("RESEND_API_KEY", "test_api_key");
     vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
     vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
-    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 })).mockResolvedValueOnce(new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
     const response = await POST(makeRequest(JSON.stringify(validContact)));
 
     expect(response.status).toBe(200);
-    expect(fetchMock).toHaveBeenCalledOnce();
-    expect(fetchMock).toHaveBeenCalledWith(
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenLastCalledWith(
       "https://api.resend.com/emails",
       expect.objectContaining({
         method: "POST",
@@ -116,7 +118,7 @@ describe("POST /api/contact", () => {
       })
     );
 
-    const requestOptions = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    const requestOptions = fetchMock.mock.calls[1]?.[1] as RequestInit;
     const email = JSON.parse(String(requestOptions.body)) as {
       to: string[];
       reply_to: string;
@@ -132,7 +134,7 @@ describe("POST /api/contact", () => {
     vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
     vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 429 })));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 })).mockResolvedValueOnce(new Response(null, { status: 429 })));
 
     const response = await POST(makeRequest(JSON.stringify(validContact)));
 
@@ -144,7 +146,7 @@ describe("POST /api/contact", () => {
     vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
     vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network unavailable")));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 })).mockRejectedValueOnce(new Error("network unavailable")));
 
     const response = await POST(makeRequest(JSON.stringify(validContact)));
 
