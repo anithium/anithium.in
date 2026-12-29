@@ -88,13 +88,14 @@ describe("POST /api/contact", () => {
   });
 
   it("reports missing email configuration without calling the provider", async () => {
-    const fetchMock = vi.fn();
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: 1 }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
     const response = await POST(makeRequest(JSON.stringify(validContact)));
 
     expect(response.status).toBe(503);
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://redis.example/");
   });
 
   it("sends a validated enquiry through Resend", async () => {
