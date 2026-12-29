@@ -45,7 +45,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate aria-busy={status === "sending"}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="contact-name">Your name</label>
@@ -64,13 +64,14 @@ export function ContactForm() {
       </div>
       <div>
         <label className={labelClass} htmlFor="contact-topic">What would you like to discuss?</label>
-        <select className={fieldClass} id="contact-topic" name="topic" defaultValue="software" required>
+        <select className={fieldClass} id="contact-topic" name="topic" defaultValue="software" required aria-invalid={Boolean(errors.topic)} aria-describedby={errors.topic ? "contact-topic-error" : undefined}>
           <option value="software">Software engineering</option>
           <option value="ai">Applied AI</option>
           <option value="product">Digital product development</option>
           <option value="partnership">Partnership</option>
           <option value="other">Something else</option>
         </select>
+        {errors.topic?.[0] ? <p id="contact-topic-error" className="mt-1.5 text-xs text-red-700">{errors.topic[0]}</p> : null}
       </div>
       <div>
         <label className={labelClass} htmlFor="contact-message">A little about your project</label>
@@ -87,7 +88,7 @@ export function ContactForm() {
         </button>
         <p className="text-[11px] leading-5 text-muted">Your details are used only to respond to this enquiry.</p>
       </div>
-      <p role="status" aria-live="polite" className={`min-h-5 text-sm ${status === "success" ? "text-brand" : status === "error" ? "text-red-700" : "text-muted"}`}>{feedback}</p>
+      <p role={status === "error" ? "alert" : "status"} aria-live={status === "error" ? "assertive" : "polite"} className={`min-h-5 text-sm ${status === "success" ? "text-brand" : status === "error" ? "text-red-700" : "text-muted"}`}>{feedback}</p>
     </form>
   );
 }
