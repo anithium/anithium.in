@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/ui/brand-mark";
 
 const footerLinks = [
   { label: "Capabilities", href: "/capabilities" },
@@ -18,7 +19,8 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[var(--content-width)] px-[var(--page-gutter)]">
         <div className="grid gap-12 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#A9C0B6]">ANITHIUM / INDEPENDENT TECHNOLOGY PRACTICE</p>
+            <div className="flex items-center gap-3"><BrandMark variant="light" className="size-11 object-contain" /><span className="text-sm font-bold tracking-[0.2em]">ANITHIUM</span></div>
+            <p className="mt-7 text-[11px] font-semibold tracking-[0.22em] text-[#A9C0B6]">INDEPENDENT TECHNOLOGY PRACTICE</p>
             <h2 className="mt-6 max-w-2xl text-5xl leading-[0.98] font-semibold tracking-[-0.065em] sm:text-7xl">Have a good<br />problem to solve<span className="text-accent">?</span></h2>
             <a href="https://www.linkedin.com/company/anithium/" target="_blank" rel="noreferrer" className="mt-9 inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-dark transition-transform hover:-translate-y-1">Connect with ANITHIUM <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>

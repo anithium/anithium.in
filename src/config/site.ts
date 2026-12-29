@@ -7,6 +7,7 @@ export const siteConfig = {
   social: { linkedin: "https://www.linkedin.com/company/anithium/" },
   assets: {
     symbol: "/brand/anithium-symbol.svg",
+    symbolLight: "/brand/anithium-symbol-light.svg",
     socialPreview: "/og-image.svg"
   }
 } as const;
