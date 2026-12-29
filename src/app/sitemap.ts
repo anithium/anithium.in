@@ -6,13 +6,13 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://anithium.com").rep
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
-    "", "/capabilities", "/work", "/products", "/approach", "/about", "/insights", "/contact"
+    "", "/capabilities", "/work", "/products", "/approach", "/about", "/insights", "/contact", "/privacy"
   ];
   return [
     ...staticRoutes.map((route) => ({
       url: `${siteUrl}${route}`,
       changeFrequency: "monthly" as const,
-      priority: route === "" ? 1 : 0.7
+      priority: route === "" ? 1 : route === "/privacy" ? 0.3 : 0.7
     })),
     ...services.map((service) => ({
       url: `${siteUrl}/capabilities/${service.slug}`,
