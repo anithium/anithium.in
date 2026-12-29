@@ -7,6 +7,7 @@ const navigation = [
   { label: "Work", href: "/work" },
   { label: "Products", href: "/products" },
   { label: "Insights", href: "/insights" },
+  { label: "Approach", href: "/approach" },
   { label: "About", href: "/about" }
 ];
 
@@ -28,7 +29,6 @@ export function SiteHeader() {
             <summary aria-label="Open or close navigation menu" aria-controls="mobile-navigation" className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-border text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-details-marker]:hidden"><Menu size={19} aria-hidden="true" className="group-open:hidden" /><X size={19} aria-hidden="true" className="hidden group-open:block" /></summary>
             <nav id="mobile-navigation" aria-label="Mobile navigation" className="absolute right-0 top-14 flex w-[min(19rem,calc(100vw-2.5rem))] flex-col gap-1 rounded-2xl border border-border bg-surface p-3 shadow-xl">
               {navigation.map((item) => <Link key={item.href} href={item.href} className="rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-brand-soft">{item.label}</Link>)}
-              <Link href="/approach" className="rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:bg-brand-soft">Our approach</Link>
               <Link href="/contact" className="mt-1 flex items-center justify-between rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></Link>
             </nav>
           </details>
