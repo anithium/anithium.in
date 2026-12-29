@@ -153,12 +153,14 @@ describe("POST /api/contact", () => {
     expect(response.headers.get("Retry-After")).toBe("60");
   });
 
-  it("does not trust x-forwarded-for as the rate-limit identity", async () => {
+  it("uses the Vercel-provided x-real-ip instead of x-forwarded-for", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: 1 }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     const response = await POST(makeRequest(JSON.stringify(validContact), { ...defaultHeaders, "x-forwarded-for": "198.51.100.99" }));
     expect(response.status).toBe(503);
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const redisCommand = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)) as string[];
+    expect(redisCommand[3]).toBe("anithium:contact:rate:631f08140b24b7274d12df3c37a1a80ce5876dafd7007d772e0114fddf88b682");
   });
 
   it("fails closed when the trusted client IP is missing or invalid", async () => {
