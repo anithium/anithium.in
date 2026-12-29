@@ -47,6 +47,7 @@ For the complete hosting, DNS, environment setup and launch checklist, see [DEPL
 - `/insights` — Editorial index
 - `/insights/[slug]` — Insight articles
 - `/contact` — Contact form and direct contact
+- `/privacy` — Website privacy notice
 - `/api/contact` — Validated contact submission endpoint
 - `/sitemap.xml` and `/robots.txt` — Search engine discovery
 
@@ -87,7 +88,7 @@ The endpoint applies same-origin checks when an Origin header is present, bounde
 Before launch, verify the live domain, deploy HTTPS, confirm the HSTS policy matches the final subdomain setup, test all routes and forms, and configure monitoring and alerts for contact delivery and Redis availability.
 
 ## Content and trust
-The work page distinguishes in-house explorations from public client case studies. No client names, testimonials, certifications or performance claims are invented. The ANITHIUM symbol in the repository is a provisional placeholder pending replacement with the supplied original brand asset.
+The work page distinguishes in-house explorations from public client case studies. No client names, testimonials, certifications or performance claims are invented. The supplied original ANITHIUM symbol has been integrated into the shared brand mark, header, footer and site icon assets.
 
 ## Domain and deployment
 The intended public domain is `anithium.com`. Configure DNS and production deployment only after registrar and hosting access are confirmed.

@@ -62,9 +62,9 @@ After deployment:
 - Monitor the hosting deployment and contact endpoint.
 - Monitor Upstash availability and Resend delivery failures.
 - Keep an eye on dependency and security advisories.
-- Replace the provisional geometric brand symbol with the approved original logo asset before treating brand assets as final.
+- Confirm the approved ANITHIUM logo and favicon render correctly on light and dark surfaces.
 - Re-run `pnpm check` after content or code changes.
 
 ## Launch blockers outside this repository
 
-A code commit cannot configure DNS, connect external service accounts, verify a sender domain, or provision production secrets. Those actions require authorised access to the hosting, domain, Resend and Upstash accounts. The original approved logo file is also not currently present in this repository.
+A code commit cannot configure DNS, connect external service accounts, verify a sender domain, or provision production secrets. Those actions require authorised access to the hosting, domain, Resend and Upstash accounts. The supplied original logo has been integrated into the repository; confirm its appearance against the approved source during visual QA.
