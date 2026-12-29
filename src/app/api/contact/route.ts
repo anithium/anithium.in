@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
+import { isIP } from "node:net";
 import { contactSchema } from "@/lib/validation/contact";
 
 export const runtime = "nodejs";
@@ -54,9 +55,10 @@ async function checkRateLimit(request: Request): Promise<"allowed" | "limited" |
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!redisUrl || !redisToken) return "unavailable";
 
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const clientIp = forwardedFor?.split(",")[0]?.trim() || request.headers.get("x-real-ip");
-  if (!clientIp) return "unavailable";
+  // Vercel supplies x-real-ip at the edge. Never use client-controlled
+  // x-forwarded-for as the rate-limit identity.
+  const clientIp = request.headers.get("x-real-ip")?.trim();
+  if (!clientIp || isIP(clientIp) === 0) return "unavailable";
 
   const ipHash = createHash("sha256").update(clientIp).digest("hex");
   const key = `anithium:contact:rate:${ipHash}`;
@@ -84,14 +86,25 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const requestUrl = new URL(request.url);
 
-  if (origin) {
-    try {
-      if (new URL(origin).origin !== requestUrl.origin) {
-        return json("This request could not be verified.", 403);
-      }
-    } catch {
+  // The browser contact form is same-origin. Reject missing or mismatched
+  // Origin headers instead of accepting an ambiguous request.
+  if (!origin) return json("This request could not be verified.", 403);
+  try {
+    if (new URL(origin).origin !== requestUrl.origin) {
       return json("This request could not be verified.", 403);
     }
+  } catch {
+    return json("This request could not be verified.", 403);
+  }
+
+  const contentType = request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return json("Please submit a valid message.", 415);
+  }
+
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
+    return json("This request could not be verified.", 403);
   }
 
   const rawBody = await readLimitedBody(request);

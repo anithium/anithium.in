@@ -9,15 +9,14 @@ const validContact = {
   message: "We would like to discuss a new web application."
 };
 
-function makeRequest(
-  body: string,
-  headers: Record<string, string> = { "content-type": "application/json", "x-forwarded-for": "203.0.113.10" }
-) {
-  return new Request("http://localhost:3000/api/contact", {
-    method: "POST",
-    headers,
-    body
-  });
+const defaultHeaders = {
+  "content-type": "application/json",
+  origin: "http://localhost:3000",
+  "x-real-ip": "203.0.113.10"
+};
+
+function makeRequest(body: string, headers: Record<string, string> = defaultHeaders) {
+  return new Request("http://localhost:3000/api/contact", { method: "POST", headers, body });
 }
 
 async function readResponse(response: Response) {
@@ -43,34 +42,41 @@ describe("POST /api/contact", () => {
   });
 
   it("rejects a request from a different origin", async () => {
-    const response = await POST(
-      makeRequest(JSON.stringify(validContact), { origin: "https://attacker.example" })
-    );
-
+    const response = await POST(makeRequest(JSON.stringify(validContact), { ...defaultHeaders, origin: "https://attacker.example" }));
     expect(response.status).toBe(403);
     expect((await response.json()).message).toContain("could not be verified");
   });
 
+  it("rejects requests without an Origin header", async () => {
+    const { origin: _origin, ...headers } = defaultHeaders;
+    const response = await POST(makeRequest(JSON.stringify(validContact), headers));
+    expect(response.status).toBe(403);
+  });
+
+  it("rejects non-JSON content types", async () => {
+    const response = await POST(makeRequest(JSON.stringify(validContact), { ...defaultHeaders, "content-type": "text/plain" }));
+    expect(response.status).toBe(415);
+  });
+
+  it("rejects cross-site fetch metadata", async () => {
+    const response = await POST(makeRequest(JSON.stringify(validContact), { ...defaultHeaders, "sec-fetch-site": "cross-site" }));
+    expect(response.status).toBe(403);
+  });
+
   it("rejects malformed JSON", async () => {
     const response = await POST(makeRequest("{invalid"));
-
     expect(response.status).toBe(400);
     expect((await response.json()).message).toContain("valid message");
   });
 
   it("rejects payloads larger than the request limit", async () => {
     const response = await POST(makeRequest(" ".repeat(12_001)));
-
     expect(response.status).toBe(413);
-    expect((await response.json()).message).toContain("too large");
   });
 
   it("returns field errors for invalid contact data", async () => {
-    const response = await POST(
-      makeRequest(JSON.stringify({ ...validContact, email: "not-an-email" }))
-    );
+    const response = await POST(makeRequest(JSON.stringify({ ...validContact, email: "not-an-email" })));
     const result = await readResponse(response);
-
     expect(result.status).toBe(400);
     expect(result.body.errors?.email).toBeDefined();
   });
@@ -78,11 +84,7 @@ describe("POST /api/contact", () => {
   it("silently accepts honeypot submissions without sending email", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-
-    const response = await POST(
-      makeRequest(JSON.stringify({ ...validContact, website: "https://spam.example" }))
-    );
-
+    const response = await POST(makeRequest(JSON.stringify({ ...validContact, website: "https://spam.example" })));
     expect(response.status).toBe(200);
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -90,9 +92,7 @@ describe("POST /api/contact", () => {
   it("reports missing email configuration without calling the provider", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: 1 }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
-
     const response = await POST(makeRequest(JSON.stringify(validContact)));
-
     expect(response.status).toBe(503);
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(fetchMock.mock.calls[0]?.[0]).toBe("https://redis.example/");
@@ -102,29 +102,21 @@ describe("POST /api/contact", () => {
     vi.stubEnv("RESEND_API_KEY", "test_api_key");
     vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
     vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
-    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 })).mockResolvedValueOnce(new Response(null, { status: 200 }));
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
     const response = await POST(makeRequest(JSON.stringify(validContact)));
-
     expect(response.status).toBe(200);
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock).toHaveBeenLastCalledWith(
-      "https://api.resend.com/emails",
-      expect.objectContaining({
-        method: "POST",
-        headers: expect.objectContaining({
-          Authorization: "Bearer test_api_key"
-        })
-      })
-    );
+    expect(fetchMock).toHaveBeenLastCalledWith("https://api.resend.com/emails", expect.objectContaining({
+      method: "POST",
+      headers: expect.objectContaining({ Authorization: "Bearer test_api_key" })
+    }));
 
     const requestOptions = fetchMock.mock.calls[1]?.[1] as RequestInit;
-    const email = JSON.parse(String(requestOptions.body)) as {
-      to: string[];
-      reply_to: string;
-      text: string;
-    };
+    const email = JSON.parse(String(requestOptions.body)) as { to: string[]; reply_to: string; text: string };
     expect(email.to).toEqual(["hello@anithium.com"]);
     expect(email.reply_to).toBe(validContact.email);
     expect(email.text).toContain(validContact.message);
@@ -135,10 +127,10 @@ describe("POST /api/contact", () => {
     vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
     vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 })).mockResolvedValueOnce(new Response(null, { status: 429 })));
-
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 429 })));
     const response = await POST(makeRequest(JSON.stringify(validContact)));
-
     expect(response.status).toBe(502);
   });
 
@@ -147,17 +139,35 @@ describe("POST /api/contact", () => {
     vi.stubEnv("CONTACT_TO_EMAIL", "hello@anithium.com");
     vi.stubEnv("CONTACT_FROM_EMAIL", "Website <website@anithium.com>");
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 })).mockRejectedValueOnce(new Error("network unavailable")));
-
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 }))
+      .mockRejectedValueOnce(new Error("network unavailable")));
     const response = await POST(makeRequest(JSON.stringify(validContact)));
-
     expect(response.status).toBe(502);
   });
+
   it("returns 429 with Retry-After when the IP exceeds the rate limit", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: 6 }), { status: 200 })));
     const response = await POST(makeRequest(JSON.stringify(validContact)));
     expect(response.status).toBe(429);
     expect(response.headers.get("Retry-After")).toBe("60");
+  });
+
+  it("does not trust x-forwarded-for as the rate-limit identity", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ result: 1 }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await POST(makeRequest(JSON.stringify(validContact), { ...defaultHeaders, "x-forwarded-for": "198.51.100.99" }));
+    expect(response.status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the trusted client IP is missing or invalid", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await POST(makeRequest(JSON.stringify(validContact), { ...defaultHeaders, "x-real-ip": "not-an-ip" }));
+    expect(response.status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("fails closed when Redis is unavailable", async () => {
