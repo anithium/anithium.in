@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
 
 type FieldErrors = Partial<Record<"name" | "email" | "message" | "topic", string[]>>;
@@ -12,6 +12,14 @@ export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+
+  useEffect(() => {
+    const firstInvalidField = (["name", "email", "topic", "message"] as const)
+      .find((field) => Boolean(errors[field]));
+    if (firstInvalidField) {
+      document.getElementById(`contact-${firstInvalidField}`)?.focus();
+    }
+  }, [errors]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
