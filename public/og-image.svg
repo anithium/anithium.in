@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F3F1EA"/>
-  <circle cx="1080" cy="90" r="270" fill="none" stroke="#176B63" stroke-opacity=".13" stroke-width="2"/>
-  <circle cx="1080" cy="90" r="205" fill="none" stroke="#176B63" stroke-opacity=".16" stroke-width="2"/>
-  <circle cx="1080" cy="90" r="130" fill="#176B63"/>
-  <rect x="810" y="345" width="360" height="360" rx="78" transform="rotate(-28 810 345)" fill="none" stroke="#D6F36A" stroke-width="28"/>
-  <text x="82" y="115" fill="#176B63" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="8">INDEPENDENT TECHNOLOGY PRACTICE</text>
-  <text x="78" y="300" fill="#172B2A" font-family="Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-7">ANITHIUM</text>
-  <text x="82" y="405" fill="#176B63" font-family="Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-3">Engineering what's next.</text>
-  <text x="84" y="520" fill="#566A64" font-family="Arial,sans-serif" font-size="24">Software · Applied AI · Independent products</text>
+  <path d="M0 500H1200" stroke="#D5DED7" stroke-width="2"/>
+  <circle cx="1030" cy="130" r="250" fill="none" stroke="#176B63" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="1030" cy="130" r="185" fill="none" stroke="#176B63" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="1030" cy="130" r="115" fill="#102321"/>
+  <path d="m980 168 44-92h12l45 92h-28l-23-48-23 48h-27Z" fill="#F3F1EA"/>
+  <path d="M1014 139h38l-10 19h-38l10-19Z" fill="#D6F36A"/>
+  <text x="78" y="105" fill="#176B63" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="6">INDEPENDENT TECHNOLOGY PRACTICE</text>
+  <text x="72" y="285" fill="#172B2A" font-family="Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-7">ANITHIUM</text>
+  <text x="80" y="385" fill="#176B63" font-family="Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-3">Engineering what's next.</text>
+  <text x="82" y="560" fill="#566A64" font-family="Arial,sans-serif" font-size="23">Software  /  Applied AI  /  Independent products</text>
+  <rect x="875" y="420" width="220" height="130" rx="30" transform="rotate(-18 875 420)" fill="#D6F36A"/>
+  <path d="M930 475h115M930 495h80" stroke="#102321" stroke-width="8" stroke-linecap="round"/>
 </svg>
