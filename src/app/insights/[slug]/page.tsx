@@ -36,10 +36,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: canonical,
       title: article.title,
       description: article.excerpt,
+      siteName: siteConfig.name,
+      images: [{ url: siteConfig.assets.socialPreview, width: 1200, height: 630, alt: article.title }],
       publishedTime: new Date(`${article.publishedAt}T00:00:00Z`).toISOString(),
       authors: [siteConfig.name]
     },
-    twitter: { card: "summary_large_image", title: article.title, description: article.excerpt }
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [siteConfig.assets.socialPreview]
+    }
   };
 }
 
@@ -48,12 +55,31 @@ export default async function InsightArticlePage({ params }: Props) {
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
 
+  const canonical = `${siteConfig.url}/insights/${article.slug}`;
+  const structuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: new Date(`${article.publishedAt}T00:00:00Z`).toISOString(),
+    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}${siteConfig.assets.symbol}` }
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    image: `${siteConfig.url}${siteConfig.assets.socialPreview}`
+  }).replace(/</g, "\\u003c");
+
   const related = articles
     .filter((item) => item.slug !== article.slug)
     .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
     .slice(0, 2);
 
   return <PageLayout>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
     <article className="bg-background">
       <div className="mx-auto max-w-[var(--content-width)] px-[var(--page-gutter)] pb-20 pt-10 md:pb-28 md:pt-16">
         <Link href="/insights" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-muted transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"><ArrowLeft size={14} aria-hidden="true" /> All insights</Link>
